@@ -1,12 +1,12 @@
-import { useExpenses, useMonthlyTotal } from '../hooks/useExpenses';
+import { useState } from 'react';
+import { useExpenses, useMonthlyTotal, useDeleteExpense, useUpdateExpense } from '../hooks/useExpenses';
 import { ExpenseList } from '../components/ExpenseList';
+import { Confirm } from '../components/Confirm';
+import { ExpenseForm } from '../components/ExpenseForm';
+import { Modal } from '../components/Modal';
 import { DollarSign, TrendingUp, TrendingDown, Receipt } from 'lucide-react';
 
-interface DashboardProps {
-  onEditExpense: (expense: { id: number }) => void;
-}
-
-export function Dashboard({ onEditExpense }: DashboardProps) {
+export function Dashboard() {
   const { data: expenses, isLoading: expensesLoading } = useExpenses();
   const { data: monthlyTotal, isLoading: totalLoading } = useMonthlyTotal();
 
@@ -18,6 +18,11 @@ export function Dashboard({ onEditExpense }: DashboardProps) {
   );
 
   const recentExpenses = expenses?.slice(0, 5) || [];
+  const deleteExpense = useDeleteExpense();
+  const updateExpense = useUpdateExpense();
+  const [deleteConfirmId, setDeleteConfirmId] = useState<number | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [editingExpense, setEditingExpense] = useState<any | null>(null);
   const totalExpenses = expenses?.length || 0;
 
   const monthName = new Date().toLocaleDateString('en-US', { month: 'long' });
@@ -110,11 +115,59 @@ export function Dashboard({ onEditExpense }: DashboardProps) {
         ) : (
           <ExpenseList
             expenses={recentExpenses}
-            onEdit={onEditExpense}
-            onDelete={() => {}}
+            onEdit={(expense) => {
+              setEditingExpense(expense);
+              setIsModalOpen(true);
+            }}
+            onDelete={(id) => setDeleteConfirmId(id)}
           />
         )}
       </div>
+
+      <Confirm
+        isOpen={deleteConfirmId !== null}
+        onClose={() => setDeleteConfirmId(null)}
+        onConfirm={() => {
+          if (!deleteConfirmId) return;
+          deleteExpense.mutate(deleteConfirmId, {
+            onSuccess: () => setDeleteConfirmId(null),
+          });
+        }}
+        isPending={deleteExpense.isPending}
+        title="Delete Expense"
+        message="Are you sure you want to delete this expense? This action cannot be undone."
+        confirmLabel="Delete"
+      />
+      {/* Edit modal for dashboard recent items */}
+      <Modal
+        isOpen={isModalOpen}
+        onClose={() => {
+          setIsModalOpen(false);
+          setEditingExpense(null);
+        }}
+        title={editingExpense ? 'Edit Expense' : 'Edit Expense'}
+      >
+        <ExpenseForm
+          onSubmit={(data) => {
+            if (!editingExpense) return;
+            updateExpense.mutate(
+              { id: editingExpense.id, data },
+              {
+                onSuccess: () => {
+                  setIsModalOpen(false);
+                  setEditingExpense(null);
+                },
+              }
+            );
+          }}
+          onCancel={() => {
+            setIsModalOpen(false);
+            setEditingExpense(null);
+          }}
+          initialData={editingExpense || undefined}
+          isLoading={updateExpense.isPending}
+        />
+      </Modal>
     </div>
   );
 }
