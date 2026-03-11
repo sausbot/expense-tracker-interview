@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    volumes:
+      - ./backend/src:/app/src
+      - ./backend/data:/app/data
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+    network_mode: "host"
+    command: sh -c "npm run db:migrate && npm run db:seed && npm run dev"
+
+  frontend:
+    build: ./frontend
+    volumes:
+      - ./frontend/src:/app/src
+      - /app/node_modules
+    environment:
+      - VITE_API_URL=http://localhost:3002
+    depends_on:
+      - backend
+    network_mode: "host"
+    command: sh -c "npm run dev -- --host 0.0.0.0"
+
+networks:
+  expense-tracker:
+    driver: bridge
