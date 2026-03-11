@@ -64,7 +64,9 @@ export function ExpenseList({ expenses, onEdit, onDelete }: ExpenseListProps) {
 }
 
 function formatDate(dateString: string): string {
-  const date = new Date(dateString);
+  // Parse as date string in YYYY-MM-DD format
+  const [y, m, d] = dateString.split('-').map(Number);
+  const date = new Date(y, (m || 1) - 1, d);
   return date.toLocaleDateString('en-US', {
     month: 'short',
     day: 'numeric',
