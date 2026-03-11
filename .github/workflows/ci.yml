@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: Run backend tests
+        working-directory: backend
+        run: |
+          set -e
+          npm install
+          npm run test:unit
+          npm run test:integration
+
+      - name: Run frontend tests
+        working-directory: frontend
+        run: |
+          set -e
+          npm install
+          npm run test:run
