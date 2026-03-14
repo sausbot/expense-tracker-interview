@@ -34,7 +34,7 @@ export function Dashboard() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
+      <h1 data-testid="dashboard-heading" className="text-2xl font-bold text-gray-900">Dashboard</h1>
 
       {/* Stats */}
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
@@ -46,10 +46,10 @@ export function Dashboard() {
               </div>
               <div className="ml-5 w-0 flex-1">
                 <dl>
-                  <dt className="text-sm font-medium text-gray-500 truncate">
+                  <dt data-testid="monthly-spending-label" className="text-sm font-medium text-gray-500 truncate">
                     {monthName} Spending
                   </dt>
-                  <dd className="text-lg font-semibold text-gray-900">
+                  <dd data-testid="monthly-spending-value" className="text-lg font-semibold text-gray-900">
                     {totalLoading ? '...' : `$${monthlyTotal?.total.toFixed(2) || '0.00'}`}
                   </dd>
                   {!totalLoading && !lastMonthLoading && previousTotal > 0 && (
@@ -76,8 +76,8 @@ export function Dashboard() {
               </div>
               <div className="ml-5 w-0 flex-1">
                 <dl>
-                  <dt className="text-sm font-medium text-gray-500 truncate">Total Expenses</dt>
-                  <dd className="text-lg font-semibold text-gray-900">
+                  <dt data-testid="total-expenses-label" className="text-sm font-medium text-gray-500 truncate">Total Expenses</dt>
+                  <dd data-testid="total-expenses-value" className="text-lg font-semibold text-gray-900">
                     {expensesLoading ? '...' : totalExpenses}
                   </dd>
                 </dl>
@@ -94,8 +94,8 @@ export function Dashboard() {
               </div>
               <div className="ml-5 w-0 flex-1">
                 <dl>
-                  <dt className="text-sm font-medium text-gray-500 truncate">Avg per Expense</dt>
-                  <dd className="text-lg font-semibold text-gray-900">
+                  <dt data-testid="avg-expense-label" className="text-sm font-medium text-gray-500 truncate">Avg per Expense</dt>
+                  <dd data-testid="avg-expense-value" className="text-lg font-semibold text-gray-900">
                     {expensesLoading || !expenses?.length
                       ? '$0.00'
                       : `$${(expenses.reduce((sum, e) => sum + e.amount, 0) / expenses.length).toFixed(2)}`}
@@ -109,7 +109,7 @@ export function Dashboard() {
 
       {/* Recent Expenses */}
       <div>
-        <h2 className="text-lg font-medium text-gray-900 mb-4">Recent Expenses</h2>
+        <h2 data-testid="recent-expenses-heading" className="text-lg font-medium text-gray-900 mb-4">Recent Expenses</h2>
         {expensesLoading ? (
           <div className="text-center py-8 text-gray-500">Loading...</div>
         ) : (

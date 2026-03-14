@@ -28,18 +28,19 @@ export function ExpenseList({ expenses, onEdit, onDelete }: ExpenseListProps) {
                   <CategoryIcon icon={expense.categoryIcon} />
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-gray-900">{expense.description}</p>
-                  <p className="text-sm text-gray-500">
+                  <p data-testid="expense-description" className="text-sm font-medium text-gray-900">{expense.description}</p>
+                  <p data-testid="expense-category" className="text-sm text-gray-500">
                     {expense.categoryName} &middot; {formatDate(expense.date)}
                   </p>
                 </div>
               </div>
               <div className="flex items-center space-x-4">
-                <span className="text-sm font-semibold text-gray-900">
+                <span data-testid="expense-amount" className="text-sm font-semibold text-gray-900">
                   ${expense.amount.toFixed(2)}
                 </span>
                 <div className="flex space-x-2">
                   <button
+                    data-testid="edit-expense-btn"
                     onClick={() => onEdit(expense)}
                     className="p-1 text-gray-400 hover:text-indigo-600"
                     title="Edit"
@@ -47,6 +48,7 @@ export function ExpenseList({ expenses, onEdit, onDelete }: ExpenseListProps) {
                     <Pencil className="w-4 h-4" />
                   </button>
                   <button
+                    data-testid="delete-expense-btn"
                     onClick={() => onDelete(expense.id)}
                     className="p-1 text-gray-400 hover:text-red-600"
                     title="Delete"

@@ -62,6 +62,7 @@ export function ExpenseForm({ onSubmit, onCancel, initialData, isLoading }: Expe
         </label>
         <select
           id="category"
+          data-testid="category-select"
           value={formData.categoryId}
           onChange={(e) => setFormData({ ...formData, categoryId: Number(e.target.value) })}
           className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm border p-2"
@@ -81,6 +82,7 @@ export function ExpenseForm({ onSubmit, onCancel, initialData, isLoading }: Expe
         <input
           type="number"
           id="amount"
+          data-testid="amount-input"
           step="0.01"
           value={formData.amount || ''}
           onChange={(e) => setFormData({ ...formData, amount: Number(e.target.value) })}
@@ -89,7 +91,7 @@ export function ExpenseForm({ onSubmit, onCancel, initialData, isLoading }: Expe
           } focus:border-indigo-500 focus:ring-indigo-500`}
           placeholder="0.00"
         />
-        {errors.amount && <p className="mt-1 text-sm text-red-600">{errors.amount}</p>}
+        {errors.amount && <p data-testid="amount-error" className="mt-1 text-sm text-red-600">{errors.amount}</p>}
       </div>
 
       <div>
@@ -99,6 +101,7 @@ export function ExpenseForm({ onSubmit, onCancel, initialData, isLoading }: Expe
         <input
           type="text"
           id="description"
+          data-testid="description-input"
           value={formData.description}
           onChange={(e) => setFormData({ ...formData, description: e.target.value })}
           className={`mt-1 block w-full rounded-md shadow-sm sm:text-sm border p-2 ${
@@ -106,7 +109,7 @@ export function ExpenseForm({ onSubmit, onCancel, initialData, isLoading }: Expe
           } focus:border-indigo-500 focus:ring-indigo-500`}
           placeholder="What was this expense for?"
         />
-        {errors.description && <p className="mt-1 text-sm text-red-600">{errors.description}</p>}
+        {errors.description && <p data-testid="description-error" className="mt-1 text-sm text-red-600">{errors.description}</p>}
       </div>
 
       <div>
@@ -116,6 +119,7 @@ export function ExpenseForm({ onSubmit, onCancel, initialData, isLoading }: Expe
         <input
           type="date"
           id="date"
+          data-testid="date-input"
           value={formData.date}
           onChange={(e) => setFormData({ ...formData, date: e.target.value })}
           className={`mt-1 block w-full rounded-md shadow-sm sm:text-sm border p-2 ${
@@ -127,6 +131,7 @@ export function ExpenseForm({ onSubmit, onCancel, initialData, isLoading }: Expe
 
       <div className="flex justify-end space-x-3 pt-4">
         <button
+          data-testid="form-cancel-btn"
           type="button"
           onClick={onCancel}
           className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50"
@@ -134,6 +139,7 @@ export function ExpenseForm({ onSubmit, onCancel, initialData, isLoading }: Expe
           Cancel
         </button>
         <button
+          data-testid="form-submit-btn"
           type="submit"
           disabled={isLoading}
           className="px-4 py-2 text-sm font-medium text-white bg-indigo-600 border border-transparent rounded-md hover:bg-indigo-700 disabled:opacity-50"

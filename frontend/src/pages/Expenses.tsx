@@ -115,8 +115,9 @@ export function Expenses() {
   return (
     <div className="space-y-6">
       <div className="flex justify-between items-center">
-        <h1 className="text-2xl font-bold text-gray-900">Expenses</h1>
+        <h1 data-testid="expenses-heading" className="text-2xl font-bold text-gray-900">Expenses</h1>
         <button
+          data-testid="add-expense-btn"
           onClick={handleCreate}
           className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700"
         >
@@ -132,6 +133,7 @@ export function Expenses() {
             <Search className="h-5 w-5 text-gray-400" />
           </div>
           <input
+            data-testid="search-input"
             type="text"
             placeholder="Search expenses..."
             value={searchQuery}
@@ -144,7 +146,7 @@ export function Expenses() {
         <div className="bg-white p-4 rounded-lg shadow-sm border border-gray-200">
           <div className="flex items-center gap-2 mb-3">
             <Calendar className="h-4 w-4 text-gray-500" />
-            <span className="text-sm font-medium text-gray-700">Date Range</span>
+            <span data-testid="date-range-label" className="text-sm font-medium text-gray-700">Date Range</span>
           </div>
 
           {/* Preset buttons */}
@@ -158,6 +160,7 @@ export function Expenses() {
             ].map(({ key, label }) => (
               <button
                 key={key}
+                data-testid={`date-preset-${key}`}
                 onClick={() => setDatePreset(key as DatePreset)}
                 className={`px-3 py-1.5 text-sm font-medium rounded-md transition-colors ${
                   datePreset === key
@@ -178,6 +181,7 @@ export function Expenses() {
                 <input
                   type="date"
                   id="startDate"
+                  data-testid="start-date-input"
                   value={customStartDate}
                   onChange={(e) => setCustomStartDate(e.target.value)}
                   className="px-3 py-1.5 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500"
@@ -188,6 +192,7 @@ export function Expenses() {
                 <input
                   type="date"
                   id="endDate"
+                  data-testid="end-date-input"
                   value={customEndDate}
                   onChange={(e) => setCustomEndDate(e.target.value)}
                   className="px-3 py-1.5 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500"
