@@ -20,277 +20,126 @@ import {
   KEEP_EXPENSE,
   FILTER_EXPENSES,
 } from "./fixtures/data/expense_data";
+import { ExpensesPage } from "./pages/Expenses";
 
 test.describe("Expenses Page", () => {
-  test.beforeEach(async ({ authenticatedPage }) => {
-    await authenticatedPage.getByTestId("nav-expenses").click();
-    await expect(
-      authenticatedPage.getByTestId("expenses-heading"),
-    ).toBeVisible();
+  test.beforeEach(async ({ authenticatedPage: page }) => {
+    const expenses = new ExpensesPage(page);
+    await expenses.goto();
   });
 
-  test("shows expenses page with add button and filters", async ({
-    authenticatedPage: page,
-  }) => {
-    await expect(page.getByTestId("add-expense-btn")).toBeVisible();
-    await expect(page.getByTestId("search-input")).toBeVisible();
-    await expect(page.getByTestId("date-range-label")).toBeVisible();
+  test("shows expenses page with add button and filters", async ({ authenticatedPage: page }) => {
+    const expenses = new ExpensesPage(page);
 
-    // Date filter presets
+    await expect(expenses.addBtn).toBeVisible();
+    await expect(expenses.searchInput).toBeVisible();
+    await expect(page.getByTestId("date-range-label")).toBeVisible();
     await expect(page.getByTestId("date-preset-all")).toBeVisible();
     await expect(page.getByTestId("date-preset-this-month")).toBeVisible();
     await expect(page.getByTestId("date-preset-last-month")).toBeVisible();
   });
 
   test("can create a new expense", async ({ authenticatedPage: page }) => {
-    await page.getByTestId("add-expense-btn").click();
+    const expenses = new ExpensesPage(page);
 
-    // Modal should open with "Add Expense" title
-    await expect(page.getByTestId("modal-title")).toContainText(/add expense/i);
+    await expenses.createExpenseWithCategory(NEW_EXPENSE);
 
-    // Fill the expense form
-    await page.getByTestId("amount-input").fill(NEW_EXPENSE.amount);
-    await page.getByTestId("description-input").fill(NEW_EXPENSE.description);
-    await page.getByTestId("date-input").fill(NEW_EXPENSE.date);
-
-    // Select a category (first available)
-    const categorySelect = page.getByTestId("category-select");
-    await categorySelect.selectOption({ index: 0 });
-
-    // Submit
-    await page.getByTestId("form-submit-btn").click();
-
-    // Modal should close
-    await expect(page.getByTestId("modal-title")).not.toBeVisible();
-
-    // Expense should appear in the list
-    await expect(page.getByText(NEW_EXPENSE.description)).toBeVisible();
-    await expect(page.getByText(NEW_EXPENSE.displayAmount)).toBeVisible();
-    await expect(page.getByText(NEW_EXPENSE.displayDate)).toBeVisible();
-    await expect(page.getByText(NEW_EXPENSE.category)).toBeVisible();
+    await expenses.expectModalClosed();
+    await expenses.expectExpenseVisible(NEW_EXPENSE.description);
+    await expenses.expectExpenseVisible(NEW_EXPENSE.displayAmount);
+    await expenses.expectExpenseVisible(NEW_EXPENSE.displayDate);
+    await expenses.expectExpenseVisible(NEW_EXPENSE.category);
   });
 
-  test("validates required fields on create", async ({
-    authenticatedPage: page,
-  }) => {
-    await page.getByTestId("add-expense-btn").click();
-    await expect(page.getByTestId("modal-title")).toContainText(/add expense/i);
+  test("validates required fields on create", async ({ authenticatedPage: page }) => {
+    const expenses = new ExpensesPage(page);
 
-    // Clear the date field and submit with empty form
-    await page.getByTestId("date-input").fill("");
-    await page.getByTestId("form-submit-btn").click();
+    await expenses.submitEmptyForm();
 
-    // Should show validation errors
-    await expect(page.getByTestId("amount-error")).toBeVisible();
-    await expect(page.getByTestId("description-error")).toBeVisible();
+    await expect(expenses.amountError).toBeVisible();
+    await expect(expenses.descriptionError).toBeVisible();
   });
 
   test("can edit an existing expense", async ({ authenticatedPage: page }) => {
-    // First create an expense
-    await page.getByTestId("add-expense-btn").click();
-    await page.getByTestId("amount-input").fill(EDIT_EXPENSE.amount);
-    await page.getByTestId("description-input").fill(EDIT_EXPENSE.description);
-    await page.getByTestId("date-input").fill(EDIT_EXPENSE.date);
-    await page.getByTestId("form-submit-btn").click();
-    await expect(page.getByText(EDIT_EXPENSE.description)).toBeVisible();
+    const expenses = new ExpensesPage(page);
 
-    // Click edit on the expense (pencil icon button)
-    const expenseRow = page
-      .locator("li")
-      .filter({ hasText: EDIT_EXPENSE.description });
-    await expenseRow.getByTestId("edit-expense-btn").click();
+    await expenses.createExpense(EDIT_EXPENSE);
+    await expenses.expectExpenseVisible(EDIT_EXPENSE.description);
 
-    // Modal should open with "Edit Expense" title
-    await expect(page.getByTestId("modal-title")).toContainText(
-      /edit expense/i,
-    );
+    await expenses.editExpense(EDIT_EXPENSE.description, EDIT_EXPENSE.updated);
 
-    // Update the description
-    await page.getByTestId("description-input").clear();
-    await page
-      .getByTestId("description-input")
-      .fill(EDIT_EXPENSE.updated.description);
-    await page.getByTestId("amount-input").clear();
-    await page.getByTestId("amount-input").fill(EDIT_EXPENSE.updated.amount);
-
-    // Submit
-    await page.getByTestId("form-submit-btn").click();
-
-    // Modal should close and updated values should show
-    await expect(page.getByTestId("modal-title")).not.toBeVisible();
-    await expect(
-      page.getByText(EDIT_EXPENSE.updated.description),
-    ).toBeVisible();
-    await expect(
-      page.getByText(EDIT_EXPENSE.updated.displayAmount),
-    ).toBeVisible();
+    await expenses.expectModalClosed();
+    await expenses.expectExpenseVisible(EDIT_EXPENSE.updated.description);
+    await expenses.expectExpenseVisible(EDIT_EXPENSE.updated.displayAmount);
+    await expenses.expectExpenseVisible(EDIT_EXPENSE.displayDate);
+    await expenses.expectExpenseVisible(EDIT_EXPENSE.category);
   });
 
-  test("can delete an expense with confirmation", async ({
-    authenticatedPage: page,
-  }) => {
-    // First create an expense
-    await page.getByTestId("add-expense-btn").click();
-    await page.getByTestId("amount-input").fill(DELETE_EXPENSE.amount);
-    await page
-      .getByTestId("description-input")
-      .fill(DELETE_EXPENSE.description);
-    await page.getByTestId("date-input").fill(DELETE_EXPENSE.date);
-    await page.getByTestId("form-submit-btn").click();
-    await expect(page.getByText(DELETE_EXPENSE.description)).toBeVisible();
+  test("can delete an expense with confirmation", async ({ authenticatedPage: page }) => {
+    const expenses = new ExpensesPage(page);
 
-    // Click delete on the expense
-    const expenseRow = page
-      .locator("li")
-      .filter({ hasText: DELETE_EXPENSE.description });
-    await expenseRow.getByTestId("delete-expense-btn").click();
+    await expenses.createExpense(DELETE_EXPENSE);
+    await expenses.expectExpenseVisible(DELETE_EXPENSE.description);
 
-    // Confirmation dialog should appear
-    await expect(page.getByTestId("modal-title")).toContainText(
-      "Delete Expense",
-    );
-    await expect(page.getByTestId("confirm-message")).toBeVisible();
+    await expenses.deleteExpense(DELETE_EXPENSE.description);
+    await expenses.confirmDelete();
 
-    // Confirm deletion
-    await page.getByTestId("confirm-action-btn").click();
-
-    // Expense should disappear from the list
-    await expect(page.getByText(DELETE_EXPENSE.description)).not.toBeVisible();
+    await expenses.expectExpenseNotVisible(DELETE_EXPENSE.description);
   });
 
-  test("can cancel delete confirmation", async ({
-    authenticatedPage: page,
-  }) => {
-    // Create an expense
-    await page.getByTestId("add-expense-btn").click();
-    await page.getByTestId("amount-input").fill(KEEP_EXPENSE.amount);
-    await page.getByTestId("description-input").fill(KEEP_EXPENSE.description);
-    await page.getByTestId("date-input").fill(KEEP_EXPENSE.date);
-    await page.getByTestId("form-submit-btn").click();
-    await expect(page.getByText(KEEP_EXPENSE.description)).toBeVisible();
+  test("can cancel delete confirmation", async ({ authenticatedPage: page }) => {
+    const expenses = new ExpensesPage(page);
 
-    // Click delete
-    const expenseRow = page
-      .locator("li")
-      .filter({ hasText: KEEP_EXPENSE.description });
-    await expenseRow.getByTestId("delete-expense-btn").click();
+    await expenses.createExpense(KEEP_EXPENSE);
+    await expenses.expectExpenseVisible(KEEP_EXPENSE.description);
 
-    // Cancel the confirmation
-    await page.getByTestId("confirm-cancel-btn").click();
+    await expenses.deleteExpense(KEEP_EXPENSE.description);
+    await expenses.cancelDelete();
 
-    // Expense should still be there
-    await expect(page.getByText(KEEP_EXPENSE.description)).toBeVisible();
+    await expenses.expectExpenseVisible(KEEP_EXPENSE.description);
   });
 });
 
 test.describe("Expenses - Search & Filtering", () => {
   test.beforeEach(async ({ authenticatedPage: page }) => {
-    // Create a few expenses for filtering
-    await page.getByTestId("nav-expenses").click();
-    await expect(page.getByTestId("expenses-heading")).toBeVisible();
+    const expenses = new ExpensesPage(page);
+    await expenses.goto();
 
-    // Create expense 1: this month
-    await page.getByTestId("add-expense-btn").click();
-    await page
-      .getByTestId("amount-input")
-      .fill(FILTER_EXPENSES.groceryExpense.amount);
-    await page
-      .getByTestId("description-input")
-      .fill(FILTER_EXPENSES.groceryExpense.description);
-    await page
-      .getByTestId("date-input")
-      .fill(FILTER_EXPENSES.groceryExpense.date);
-    await page.getByTestId("form-submit-btn").click();
-    await expect(
-      page.getByText(FILTER_EXPENSES.groceryExpense.description),
-    ).toBeVisible();
+    await expenses.createExpense(FILTER_EXPENSES.groceryExpense);
+    await expenses.expectExpenseVisible(FILTER_EXPENSES.groceryExpense.description);
 
-    // Create expense 2: this month
-    await page.getByTestId("add-expense-btn").click();
-    await page
-      .getByTestId("amount-input")
-      .fill(FILTER_EXPENSES.coffeeExpense.amount);
-    await page
-      .getByTestId("description-input")
-      .fill(FILTER_EXPENSES.coffeeExpense.description);
-    await page
-      .getByTestId("date-input")
-      .fill(FILTER_EXPENSES.coffeeExpense.date);
-    await page.getByTestId("form-submit-btn").click();
-    await expect(
-      page.getByText(FILTER_EXPENSES.coffeeExpense.description),
-    ).toBeVisible();
+    await expenses.createExpense(FILTER_EXPENSES.coffeeExpense);
+    await expenses.expectExpenseVisible(FILTER_EXPENSES.coffeeExpense.description);
 
-    // Create expense 3: different month
-    await page.getByTestId("add-expense-btn").click();
-    await page
-      .getByTestId("amount-input")
-      .fill(FILTER_EXPENSES.oldExpense.amount);
-    await page
-      .getByTestId("description-input")
-      .fill(FILTER_EXPENSES.oldExpense.description);
-    await page.getByTestId("date-input").fill(FILTER_EXPENSES.oldExpense.date);
-    await page.getByTestId("form-submit-btn").click();
-    await expect(
-      page.getByText(FILTER_EXPENSES.oldExpense.description),
-    ).toBeVisible();
+    await expenses.createExpense(FILTER_EXPENSES.oldExpense);
+    await expenses.expectExpenseVisible(FILTER_EXPENSES.oldExpense.description);
   });
 
-  test("can search expenses by description", async ({
-    authenticatedPage: page,
-  }) => {
-    // Type in search box
-    await page.getByTestId("search-input").fill("grocery");
+  test("can search expenses by description", async ({ authenticatedPage: page }) => {
+    const expenses = new ExpensesPage(page);
 
-    // Should show matching expense
-    await expect(
-      page.getByText(FILTER_EXPENSES.groceryExpense.description),
-    ).toBeVisible();
+    await expenses.search("grocery");
 
-    // Should not show non-matching expense
-    await expect(
-      page.getByText(FILTER_EXPENSES.coffeeExpense.description),
-    ).not.toBeVisible();
+    await expenses.expectExpenseVisible(FILTER_EXPENSES.groceryExpense.description);
+    await expenses.expectExpenseNotVisible(FILTER_EXPENSES.coffeeExpense.description);
   });
 
-  test("can filter by This Month preset", async ({
-    authenticatedPage: page,
-  }) => {
-    await page.getByTestId("date-preset-this-month").click();
+  test("can filter by This Month preset", async ({ authenticatedPage: page }) => {
+    const expenses = new ExpensesPage(page);
 
-    // Should show this month's expenses
-    await expect(
-      page.getByText(FILTER_EXPENSES.groceryExpense.description),
-    ).toBeVisible();
-    await expect(
-      page.getByText(FILTER_EXPENSES.coffeeExpense.description),
-    ).toBeVisible();
+    await expenses.filterThisMonth();
 
-    // Should not show old purchase (Jan 2025)
-    await expect(
-      page.getByText(FILTER_EXPENSES.oldExpense.description),
-    ).not.toBeVisible();
+    await expenses.expectExpenseVisible(FILTER_EXPENSES.groceryExpense.description);
+    await expenses.expectExpenseVisible(FILTER_EXPENSES.coffeeExpense.description);
+    await expenses.expectExpenseNotVisible(FILTER_EXPENSES.oldExpense.description);
   });
 
-  test("can use custom date range filter", async ({
-    authenticatedPage: page,
-  }) => {
-    await page.getByTestId("date-preset-custom").click();
+  test("can use custom date range filter", async ({ authenticatedPage: page }) => {
+    const expenses = new ExpensesPage(page);
 
-    // Custom date inputs should appear
-    await expect(page.getByTestId("start-date-input")).toBeVisible();
-    await expect(page.getByTestId("end-date-input")).toBeVisible();
+    await expenses.filterCustomRange("2025-01-01", "2025-01-31");
 
-    // Set a range that includes only the old purchase
-    await page.getByTestId("start-date-input").fill("2025-01-01");
-    await page.getByTestId("end-date-input").fill("2025-01-31");
-
-    // Should show only old purchase
-    await expect(
-      page.getByText(FILTER_EXPENSES.oldExpense.description),
-    ).toBeVisible();
-    await expect(
-      page.getByText(FILTER_EXPENSES.groceryExpense.description),
-    ).not.toBeVisible();
+    await expenses.expectExpenseVisible(FILTER_EXPENSES.oldExpense.description);
+    await expenses.expectExpenseNotVisible(FILTER_EXPENSES.groceryExpense.description);
   });
 });

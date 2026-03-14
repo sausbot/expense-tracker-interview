@@ -13,6 +13,8 @@ export const EDIT_EXPENSE = {
   amount: "25.00",
   description: "Expense to edit",
   date: "2025-06-10",
+  displayDate: "Jun 10, 2025",
+  category: "Food",
   updated: {
     description: "Updated expense name",
     amount: "30.00",
