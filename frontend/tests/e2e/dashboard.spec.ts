@@ -10,176 +10,181 @@
  */
 
 import { test, expect } from "./fixtures/fixtures";
+import {
+  FILTER_EXPENSES,
+  EDIT_EXPENSE,
+  DELETE_EXPENSE,
+  DASHBOARD_STATS,
+} from "./fixtures/data/expense_data";
 
 test.describe("Dashboard", () => {
   test("shows dashboard with stats cards", async ({
     authenticatedPage: page,
   }) => {
     // Should already be on dashboard after auth
-    await expect(
-      page.getByRole("heading", { name: /dashboard/i }),
-    ).toBeVisible();
+    await expect(page.getByTestId("dashboard-heading")).toBeVisible();
 
     // Stats cards
-    await expect(page.getByText(/spending/i)).toBeVisible();
-    await expect(page.getByText("Total Expenses")).toBeVisible();
-    await expect(page.getByText("Avg per Expense")).toBeVisible();
+    await expect(page.getByTestId("monthly-spending-label")).toBeVisible();
+    await expect(page.getByTestId("total-expenses-label")).toBeVisible();
+    await expect(page.getByTestId("avg-expense-label")).toBeVisible();
 
     // Recent Expenses section
-    await expect(page.getByText("Recent Expenses")).toBeVisible();
+    await expect(page.getByTestId("recent-expenses-heading")).toBeVisible();
   });
 
   test("shows correct stats after adding expenses", async ({
     authenticatedPage: page,
   }) => {
     // Go to Expenses and create some
-    await page.getByRole("link", { name: /expenses/i }).click();
-    await expect(
-      page.getByRole("heading", { name: /expenses/i }),
-    ).toBeVisible();
+    await page.getByTestId("nav-expenses").click();
+    await expect(page.getByTestId("expenses-heading")).toBeVisible();
 
     // Create expense 1
-    await page.getByRole("button", { name: /add expense/i }).click();
-    await page.locator("#amount").fill("100.00");
-    await page.locator("#description").fill("Dashboard test expense 1");
-    await page.locator("#date").fill("2026-03-01");
-    await page.getByRole("button", { name: /create/i }).click();
-    await expect(page.getByText("Dashboard test expense 1")).toBeVisible({
-      timeout: 5000,
-    });
-
-    // Create expense 2
-    await page.getByRole("button", { name: /add expense/i }).click();
-    await page.locator("#amount").fill("50.00");
-    await page.locator("#description").fill("Dashboard test expense 2");
-    await page.locator("#date").fill("2026-03-05");
-    await page.getByRole("button", { name: /create/i }).click();
-
-    // Navigate back to dashboard
-    await page.getByRole("link", { name: /dashboard/i }).click();
+    await page.getByTestId("add-expense-btn").click();
+    await page
+      .getByTestId("amount-input")
+      .fill(FILTER_EXPENSES.groceryExpense.amount);
+    await page
+      .getByTestId("description-input")
+      .fill(FILTER_EXPENSES.groceryExpense.description);
+    await page
+      .getByTestId("date-input")
+      .fill(FILTER_EXPENSES.groceryExpense.date);
+    await page.getByTestId("form-submit-btn").click();
     await expect(
-      page.getByRole("heading", { name: /dashboard/i }),
+      page.getByText(FILTER_EXPENSES.groceryExpense.description),
     ).toBeVisible();
 
-    // Total expenses should show 2
-    await expect(page.getByText("2", { exact: true })).toBeVisible();
+    // Create expense 2
+    await page.getByTestId("add-expense-btn").click();
+    await page
+      .getByTestId("amount-input")
+      .fill(FILTER_EXPENSES.coffeeExpense.amount);
+    await page
+      .getByTestId("description-input")
+      .fill(FILTER_EXPENSES.coffeeExpense.description);
+    await page
+      .getByTestId("date-input")
+      .fill(FILTER_EXPENSES.coffeeExpense.date);
+    await page.getByTestId("form-submit-btn").click();
 
-    // Monthly spending should show $150.00
-    await expect(page.getByText("$150.00")).toBeVisible();
+    // Navigate back to dashboard
+    await page.getByTestId("nav-dashboard").click();
+    await expect(page.getByTestId("dashboard-heading")).toBeVisible();
 
-    // Average should show $75.00
-    await expect(page.getByText("$75.00")).toBeVisible();
+    // Total expenses count
+    await expect(page.getByTestId("total-expenses-value")).toContainText(
+      DASHBOARD_STATS.totalCount,
+    );
+
+    // Monthly spending total
+    await expect(page.getByTestId("monthly-spending-value")).toContainText(
+      DASHBOARD_STATS.monthlySpending,
+    );
+
+    // Average expense
+    await expect(page.getByTestId("avg-expense-value")).toContainText(
+      DASHBOARD_STATS.avgExpense,
+    );
 
     // Recent expenses should list both
-    await expect(page.getByText("Dashboard test expense 1")).toBeVisible();
-    await expect(page.getByText("Dashboard test expense 2")).toBeVisible();
+    await expect(
+      page.getByText(FILTER_EXPENSES.groceryExpense.description),
+    ).toBeVisible();
+    await expect(
+      page.getByText(FILTER_EXPENSES.coffeeExpense.description),
+    ).toBeVisible();
   });
 
   test("can edit an expense from dashboard recent list", async ({
     authenticatedPage: page,
   }) => {
     // Create an expense first
-    await page.getByRole("link", { name: /expenses/i }).click();
-    await page.getByRole("button", { name: /add expense/i }).click();
-    await page.locator("#amount").fill("35.00");
-    await page.locator("#description").fill("Dashboard edit test");
-    await page.locator("#date").fill("2026-03-10");
-    await page.getByRole("button", { name: /create/i }).click();
-    await expect(page.getByText("Dashboard edit test")).toBeVisible({
-      timeout: 5000,
-    });
+    await page.getByTestId("nav-expenses").click();
+    await page.getByTestId("add-expense-btn").click();
+    await page.getByTestId("amount-input").fill(EDIT_EXPENSE.amount);
+    await page.getByTestId("description-input").fill(EDIT_EXPENSE.description);
+    await page.getByTestId("date-input").fill(EDIT_EXPENSE.date);
+    await page.getByTestId("form-submit-btn").click();
+    await expect(page.getByText(EDIT_EXPENSE.description)).toBeVisible();
 
     // Go to dashboard
-    await page.getByRole("link", { name: /dashboard/i }).click();
-    await expect(page.getByText("Dashboard edit test")).toBeVisible({
-      timeout: 5000,
-    });
+    await page.getByTestId("nav-dashboard").click();
+    await expect(page.getByText(EDIT_EXPENSE.description)).toBeVisible();
 
     // Click edit on the expense in the recent list
     const expenseRow = page
       .locator("li")
-      .filter({ hasText: "Dashboard edit test" });
-    await expenseRow.getByTitle("Edit").click();
+      .filter({ hasText: EDIT_EXPENSE.description });
+    await expenseRow.getByTestId("edit-expense-btn").click();
 
     // Edit modal should open
-    await expect(
-      page.getByRole("heading", { name: /edit expense/i }),
-    ).toBeVisible();
+    await expect(page.getByTestId("modal-title")).toContainText(
+      /edit expense/i,
+    );
 
     // Update description
-    await page.locator("#description").clear();
-    await page.locator("#description").fill("Dashboard edited");
-    await page.getByRole("button", { name: /update/i }).click();
+    await page.getByTestId("description-input").clear();
+    await page
+      .getByTestId("description-input")
+      .fill(EDIT_EXPENSE.updated.description);
+    await page.getByTestId("form-submit-btn").click();
 
     // Should see updated text
-    await expect(page.getByText("Dashboard edited")).toBeVisible({
-      timeout: 5000,
-    });
+    await expect(
+      page.getByText(EDIT_EXPENSE.updated.description),
+    ).toBeVisible();
   });
 
   test("can delete an expense from dashboard recent list", async ({
     authenticatedPage: page,
   }) => {
     // Create an expense first
-    await page.getByRole("link", { name: /expenses/i }).click();
-    await page.getByRole("button", { name: /add expense/i }).click();
-    await page.locator("#amount").fill("20.00");
-    await page.locator("#description").fill("Dashboard delete test");
-    await page.locator("#date").fill("2026-03-12");
-    await page.getByRole("button", { name: /create/i }).click();
-    await expect(page.getByText("Dashboard delete test")).toBeVisible({
-      timeout: 5000,
-    });
+    await page.getByTestId("nav-expenses").click();
+    await page.getByTestId("add-expense-btn").click();
+    await page.getByTestId("amount-input").fill(DELETE_EXPENSE.amount);
+    await page
+      .getByTestId("description-input")
+      .fill(DELETE_EXPENSE.description);
+    await page.getByTestId("date-input").fill(DELETE_EXPENSE.date);
+    await page.getByTestId("form-submit-btn").click();
+    await expect(page.getByText(DELETE_EXPENSE.description)).toBeVisible();
 
     // Go to dashboard
-    await page.getByRole("link", { name: /dashboard/i }).click();
-    await expect(page.getByText("Dashboard delete test")).toBeVisible({
-      timeout: 5000,
-    });
+    await page.getByTestId("nav-dashboard").click();
+    await expect(page.getByText(DELETE_EXPENSE.description)).toBeVisible();
 
     // Click delete on the expense
     const expenseRow = page
       .locator("li")
-      .filter({ hasText: "Dashboard delete test" });
-    await expenseRow.getByTitle("Delete").click();
+      .filter({ hasText: DELETE_EXPENSE.description });
+    await expenseRow.getByTestId("delete-expense-btn").click();
 
     // Confirmation dialog
-    await expect(page.getByText(/are you sure/i)).toBeVisible();
-    await page
-      .locator("div.z-50")
-      .getByRole("button", { name: /^delete$/i })
-      .click();
+    await expect(page.getByTestId("confirm-message")).toBeVisible();
+    await page.getByTestId("confirm-action-btn").click();
 
     // Expense should be gone
-    await expect(page.getByText("Dashboard delete test")).not.toBeVisible({
-      timeout: 5000,
-    });
+    await expect(page.getByText(DELETE_EXPENSE.description)).not.toBeVisible();
   });
 });
 
 test.describe("Dashboard - Navigation", () => {
   test("nav links work correctly", async ({ authenticatedPage: page }) => {
     // Start on dashboard
-    await expect(
-      page.getByRole("heading", { name: /dashboard/i }),
-    ).toBeVisible();
+    await expect(page.getByTestId("dashboard-heading")).toBeVisible();
 
     // Navigate to Expenses
-    await page.getByRole("link", { name: /expenses/i }).click();
-    await expect(
-      page.getByRole("heading", { name: /expenses/i }),
-    ).toBeVisible();
+    await page.getByTestId("nav-expenses").click();
+    await expect(page.getByTestId("expenses-heading")).toBeVisible();
 
     // Navigate to Import
-    await page.getByRole("link", { name: /import/i }).click();
-    await expect(
-      page.getByRole("heading", { name: /import expenses/i }),
-    ).toBeVisible();
+    await page.getByTestId("nav-import").click();
+    await expect(page.getByTestId("import-heading")).toBeVisible();
 
     // Navigate back to Dashboard
-    await page.getByRole("link", { name: /dashboard/i }).click();
-    await expect(
-      page.getByRole("heading", { name: /dashboard/i }),
-    ).toBeVisible();
+    await page.getByTestId("nav-dashboard").click();
+    await expect(page.getByTestId("dashboard-heading")).toBeVisible();
   });
 });

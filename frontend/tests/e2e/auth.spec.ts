@@ -21,32 +21,32 @@ base.describe("Authentication - Registration", () => {
     const user = generateTestUser();
 
     await page.goto("/");
-    await expect(page.getByRole("heading", { name: /sign in/i })).toBeVisible();
+    await expect(page.getByTestId("auth-heading")).toBeVisible();
 
     // Switch to register
-    await page.getByRole("button", { name: /register/i }).click();
-    await expect(
-      page.getByRole("heading", { name: /create your account/i }),
-    ).toBeVisible();
-
-    // Fill form
-    await page.getByPlaceholder("Email address").fill(user.email);
-    await page.getByPlaceholder("Password").fill(user.password);
-
-    // Submit
-    await page.getByRole("button", { name: /^register$/i }).click();
-
-    // Should land on dashboard
-    await expect(page.getByRole("heading", { name: /dashboard/i })).toBeVisible(
-      { timeout: 10000 },
+    await page.getByTestId("auth-toggle-btn").click();
+    await expect(page.getByTestId("auth-heading")).toContainText(
+      /create your account/i,
     );
 
+    // Fill form
+    await page.getByTestId("email-input").fill(user.email);
+    await page.getByTestId("password-input").fill(user.password);
+
+    // Submit
+    await page.getByTestId("auth-submit-btn").click();
+
+    // Should land on dashboard
+    await expect(page.getByTestId("dashboard-heading")).toBeVisible({
+      timeout: 10000,
+    });
+
     // Nav should be visible
-    await expect(page.getByText("ExpenseTracker")).toBeVisible();
-    await expect(page.getByRole("link", { name: /dashboard/i })).toBeVisible();
-    await expect(page.getByRole("link", { name: /expenses/i })).toBeVisible();
-    await expect(page.getByRole("link", { name: /import/i })).toBeVisible();
-    await expect(page.getByRole("button", { name: /logout/i })).toBeVisible();
+    await expect(page.getByTestId("app-name")).toBeVisible();
+    await expect(page.getByTestId("nav-dashboard")).toBeVisible();
+    await expect(page.getByTestId("nav-expenses")).toBeVisible();
+    await expect(page.getByTestId("nav-import")).toBeVisible();
+    await expect(page.getByTestId("logout-btn")).toBeVisible();
   });
 
   base("shows error when registering with existing email", async ({ page }) => {
@@ -54,17 +54,17 @@ base.describe("Authentication - Registration", () => {
     const user = await registerAndLogin(page);
 
     // Logout
-    await page.getByRole("button", { name: /logout/i }).click();
-    await expect(page.getByRole("heading", { name: /sign in/i })).toBeVisible();
+    await page.getByTestId("logout-btn").click();
+    await expect(page.getByTestId("auth-heading")).toBeVisible();
 
     // Try to register again with same email
-    await page.getByRole("button", { name: /register/i }).click();
-    await page.getByPlaceholder("Email address").fill(user.email);
-    await page.getByPlaceholder("Password").fill(user.password);
-    await page.getByRole("button", { name: /^register$/i }).click();
+    await page.getByTestId("auth-toggle-btn").click();
+    await page.getByTestId("email-input").fill(user.email);
+    await page.getByTestId("password-input").fill(user.password);
+    await page.getByTestId("auth-submit-btn").click();
 
     // Should show error
-    await expect(page.locator(".bg-red-50")).toBeVisible({ timeout: 5000 });
+    await expect(page.getByTestId("auth-error")).toBeVisible();
   });
 });
 
@@ -74,16 +74,14 @@ base.describe("Authentication - Login", () => {
     const user = await registerAndLogin(page);
 
     // Logout
-    await page.getByRole("button", { name: /logout/i }).click();
-    await expect(page.getByRole("heading", { name: /sign in/i })).toBeVisible();
+    await page.getByTestId("logout-btn").click();
+    await expect(page.getByTestId("auth-heading")).toBeVisible();
 
     // Login
     await login(page, user.email, user.password);
 
     // Should be on dashboard
-    await expect(
-      page.getByRole("heading", { name: /dashboard/i }),
-    ).toBeVisible();
+    await expect(page.getByTestId("dashboard-heading")).toBeVisible();
   });
 
   base("shows error with wrong password", async ({ page }) => {
@@ -91,21 +89,21 @@ base.describe("Authentication - Login", () => {
     const user = await registerAndLogin(page);
 
     // Logout
-    await page.getByRole("button", { name: /logout/i }).click();
-    await expect(page.getByRole("heading", { name: /sign in/i })).toBeVisible();
+    await page.getByTestId("logout-btn").click();
+    await expect(page.getByTestId("auth-heading")).toBeVisible();
 
     // Try login with wrong password
-    await page.getByPlaceholder("Email address").fill(user.email);
-    await page.getByPlaceholder("Password").fill("wrongpassword");
-    await page.getByRole("button", { name: /sign in/i }).click();
+    await page.getByTestId("email-input").fill(user.email);
+    await page.getByTestId("password-input").fill("wrongpassword");
+    await page.getByTestId("auth-submit-btn").click();
 
     // Should show error
-    await expect(page.locator(".bg-red-50")).toBeVisible({ timeout: 5000 });
+    await expect(page.getByTestId("auth-error")).toBeVisible();
   });
 
   base("login page shows demo account info", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByText("demo@example.com")).toBeVisible();
+    await expect(page.getByTestId("demo-info")).toBeVisible();
   });
 });
 
@@ -114,20 +112,16 @@ base.describe("Authentication - Logout", () => {
     await registerAndLogin(page);
 
     // Verify on dashboard
-    await expect(
-      page.getByRole("heading", { name: /dashboard/i }),
-    ).toBeVisible();
+    await expect(page.getByTestId("dashboard-heading")).toBeVisible();
 
     // Logout
-    await page.getByRole("button", { name: /logout/i }).click();
+    await page.getByTestId("logout-btn").click();
 
     // Should be on login page
-    await expect(page.getByRole("heading", { name: /sign in/i })).toBeVisible();
+    await expect(page.getByTestId("auth-heading")).toBeVisible();
 
     // Nav should not be visible
-    await expect(
-      page.getByRole("link", { name: /dashboard/i }),
-    ).not.toBeVisible();
+    await expect(page.getByTestId("nav-dashboard")).not.toBeVisible();
   });
 });
 
@@ -137,19 +131,13 @@ base.describe("Authentication - Route Protection", () => {
     async ({ page }) => {
       // Try going directly to protected routes
       await page.goto("/expenses");
-      await expect(
-        page.getByRole("heading", { name: /sign in/i }),
-      ).toBeVisible();
+      await expect(page.getByTestId("auth-heading")).toBeVisible();
 
       await page.goto("/import");
-      await expect(
-        page.getByRole("heading", { name: /sign in/i }),
-      ).toBeVisible();
+      await expect(page.getByTestId("auth-heading")).toBeVisible();
 
       await page.goto("/");
-      await expect(
-        page.getByRole("heading", { name: /sign in/i }),
-      ).toBeVisible();
+      await expect(page.getByTestId("auth-heading")).toBeVisible();
     },
   );
 });

@@ -26,63 +26,53 @@ const MIXED_CSV = path.resolve(
 
 test.describe("Import Page", () => {
   test.beforeEach(async ({ authenticatedPage }) => {
-    await authenticatedPage.getByRole("link", { name: /import/i }).click();
-    await expect(
-      authenticatedPage.getByRole("heading", { name: /import expenses/i }),
-    ).toBeVisible();
+    await authenticatedPage.getByTestId("nav-import").click();
+    await expect(authenticatedPage.getByTestId("import-heading")).toBeVisible();
   });
 
   test("shows import landing page with start button and history section", async ({
     authenticatedPage: page,
   }) => {
     // Verify the main import card content
-    await expect(page.getByText("Bulk Import from CSV")).toBeVisible();
-    await expect(
-      page.getByRole("button", { name: /start import/i }),
-    ).toBeVisible();
+    await expect(page.getByTestId("import-csv-title")).toBeVisible();
+    await expect(page.getByTestId("start-import-btn")).toBeVisible();
 
     // Verify the 3-step feature descriptions
-    await expect(page.getByText("Upload CSV")).toBeVisible();
-    await expect(page.getByText("Preview & Validate")).toBeVisible();
-    await expect(
-      page.getByRole("heading", { name: "Import", exact: true }),
-    ).toBeVisible();
+    await expect(page.getByTestId("feature-upload")).toBeVisible();
+    await expect(page.getByTestId("feature-preview")).toBeVisible();
+    await expect(page.getByTestId("feature-import")).toBeVisible();
 
     // Import History section
-    await expect(
-      page.getByRole("heading", { name: "Import History" }),
-    ).toBeVisible();
+    await expect(page.getByTestId("import-history-heading")).toBeVisible();
   });
 
   test("opens wizard on Start Import click", async ({
     authenticatedPage: page,
   }) => {
-    await page.getByRole("button", { name: /start import/i }).click();
+    await page.getByTestId("start-import-btn").click();
 
     // Wizard should show step indicators
-    await expect(page.getByText("Upload", { exact: true })).toBeVisible();
-    await expect(page.getByText("Map Columns")).toBeVisible();
-    await expect(page.getByText("Preview")).toBeVisible();
-    await expect(page.getByText("Complete")).toBeVisible();
+    await expect(page.getByTestId("step-upload")).toBeVisible();
+    await expect(page.getByTestId("step-mapping")).toBeVisible();
+    await expect(page.getByTestId("step-preview")).toBeVisible();
+    await expect(page.getByTestId("step-complete")).toBeVisible();
 
     // Upload step content
-    await expect(page.getByText("Upload CSV File")).toBeVisible();
-    await expect(page.getByText("Select File")).toBeVisible();
-    await expect(page.getByText("Cancel Import")).toBeVisible();
+    await expect(page.getByTestId("upload-step-title")).toBeVisible();
+    await expect(page.getByTestId("select-file-label")).toBeVisible();
+    await expect(page.getByTestId("cancel-import-btn")).toBeVisible();
   });
 
   test("cancel import returns to landing page", async ({
     authenticatedPage: page,
   }) => {
-    await page.getByRole("button", { name: /start import/i }).click();
-    await expect(page.getByText("Upload CSV File")).toBeVisible();
+    await page.getByTestId("start-import-btn").click();
+    await expect(page.getByTestId("upload-step-title")).toBeVisible();
 
-    await page.getByText("Cancel Import").click();
+    await page.getByTestId("cancel-import-btn").click();
 
     // Should be back on import landing
-    await expect(
-      page.getByRole("button", { name: /start import/i }),
-    ).toBeVisible();
+    await expect(page.getByTestId("start-import-btn")).toBeVisible();
   });
 });
 
@@ -90,33 +80,50 @@ test.describe("Import Wizard - Full Happy Path", () => {
   test("uploads CSV, maps columns, previews, and imports successfully", async ({
     authenticatedPage: page,
   }) => {
-    // Navigate to import page
-    await page.getByRole("link", { name: /import/i }).click();
+    // First, verify the expenses don't exist yet
+    await page.getByTestId("nav-expenses").click();
+    await expect(page.getByTestId("expenses-heading")).toBeVisible();
     await expect(
-      page.getByRole("heading", { name: /import expenses/i }),
-    ).toBeVisible();
+      page
+        .getByTestId("expense-description")
+        .filter({ hasText: "Weekly groceries" }),
+    ).not.toBeVisible();
+    await expect(
+      page
+        .getByTestId("expense-description")
+        .filter({ hasText: "Monthly bus pass" }),
+    ).not.toBeVisible();
+    await expect(
+      page
+        .getByTestId("expense-description")
+        .filter({ hasText: "Office supplies" }),
+    ).not.toBeVisible();
 
-    // Step 1: Start wizard and upload CSV
-    await page.getByRole("button", { name: /start import/i }).click();
-    await expect(page.getByText("Upload CSV File")).toBeVisible();
+    // Navigate to import page
+    await page.getByTestId("nav-import").click();
+    await expect(page.getByTestId("import-heading")).toBeVisible();
+
+    // Start wizard and upload CSV
+    await page.getByTestId("start-import-btn").click();
+    await expect(page.getByTestId("upload-step-title")).toBeVisible();
 
     // Upload the valid CSV file
-    const fileInput = page.locator('input[type="file"]');
+    const fileInput = page.getByTestId("file-input");
     await fileInput.setInputFiles(VALID_CSV);
 
-    // Step 2: Should auto-advance to mapping step
-    await expect(page.getByText("Map CSV Columns")).toBeVisible({
+    // Should auto-advance to mapping step
+    await expect(page.getByTestId("mapping-step-title")).toBeVisible({
       timeout: 10000,
     });
 
     // Verify sample data is previewed
-    await expect(page.getByText("Sample Data:")).toBeVisible();
+    await expect(page.getByTestId("sample-data")).toBeVisible();
 
     // Verify suggested mappings are pre-filled (headers match expected fields)
     // The CSV has Date, Description, Amount, Category headers
-    const dateSelect = page.locator("select").nth(0);
-    const amountSelect = page.locator("select").nth(1);
-    const descriptionSelect = page.locator("select").nth(2);
+    const dateSelect = page.getByTestId("mapping-date");
+    const amountSelect = page.getByTestId("mapping-amount");
+    const descriptionSelect = page.getByTestId("mapping-description");
 
     // Mappings should be auto-suggested based on column names
     await expect(dateSelect).toHaveValue("Date");
@@ -124,50 +131,55 @@ test.describe("Import Wizard - Full Happy Path", () => {
     await expect(descriptionSelect).toHaveValue("Description");
 
     // Click Continue to go to preview
-    await page.getByRole("button", { name: /continue/i }).click();
+    await page.getByTestId("mapping-continue-btn").click();
 
-    // Step 3: Preview step
-    await expect(page.getByText("Preview Import")).toBeVisible({
+    // Preview step
+    await expect(page.getByTestId("preview-step-title")).toBeVisible({
       timeout: 10000,
     });
 
     // Verify summary stats are shown
-    await expect(page.getByText("Valid Rows", { exact: true })).toBeVisible();
-    await expect(page.getByText("Invalid Rows", { exact: true })).toBeVisible();
-    await expect(page.getByText("Skipped")).toBeVisible();
+    await expect(page.getByTestId("valid-rows-stat")).toBeVisible();
+    await expect(page.getByTestId("invalid-rows-stat")).toBeVisible();
+    await expect(page.getByTestId("skipped-rows-stat")).toBeVisible();
 
     // The valid CSV has 5 data rows — expect all valid
-    const validCount = page.locator(".bg-green-50.rounded-lg .text-2xl");
-    await expect(validCount).toHaveText("5");
+    await expect(page.getByTestId("valid-count")).toHaveText("5");
 
     // Verify the import button shows the count
-    const importButton = page.getByRole("button", {
-      name: /import \d+ expenses/i,
-    });
+    const importButton = page.getByTestId("confirm-import-btn");
     await expect(importButton).toBeVisible();
 
     // Click to import
     await importButton.click();
 
-    // Step 4: Complete step
-    await expect(page.getByText("Import Complete!")).toBeVisible({
+    // Complete step
+    await expect(page.getByTestId("complete-step-title")).toBeVisible({
       timeout: 15000,
     });
-    await expect(page.getByText(/successfully imported/i)).toBeVisible();
-    await expect(page.getByText("5")).toBeVisible(); // 5 imported
+    await expect(page.getByTestId("import-summary")).toBeVisible();
+    await expect(page.getByTestId("imported-count")).toHaveText("5");
 
     // Click "View Expenses" to navigate to expenses page
-    await page.getByRole("button", { name: /view expenses/i }).click();
-    await expect(page.getByRole("heading", { name: /expenses/i })).toBeVisible({
-      timeout: 5000,
-    });
+    await page.getByTestId("view-expenses-btn").click();
+    await expect(page.getByTestId("expenses-heading")).toBeVisible();
 
     // Verify some of the imported expenses appear in the list
-    await expect(page.getByText("Weekly groceries")).toBeVisible({
-      timeout: 5000,
-    });
-    await expect(page.getByText("Monthly bus pass")).toBeVisible();
-    await expect(page.getByText("Office supplies")).toBeVisible();
+    await expect(
+      page
+        .getByTestId("expense-description")
+        .filter({ hasText: "Weekly groceries" }),
+    ).toBeVisible();
+    await expect(
+      page
+        .getByTestId("expense-description")
+        .filter({ hasText: "Monthly bus pass" }),
+    ).toBeVisible();
+    await expect(
+      page
+        .getByTestId("expense-description")
+        .filter({ hasText: "Office supplies" }),
+    ).toBeVisible();
   });
 });
 
@@ -176,46 +188,46 @@ test.describe("Import Wizard - Skip/Unskip Rows", () => {
     authenticatedPage: page,
   }) => {
     // Navigate and start import
-    await page.getByRole("link", { name: /import/i }).click();
-    await page.getByRole("button", { name: /start import/i }).click();
+    await page.getByTestId("nav-import").click();
+    await expect(page.getByTestId("import-heading")).toBeVisible();
+    await page.getByTestId("start-import-btn").click();
 
     // Upload valid CSV
-    const fileInput = page.locator('input[type="file"]');
+    const fileInput = page.getByTestId("file-input");
     await fileInput.setInputFiles(VALID_CSV);
 
     // Wait for mapping step and continue
-    await expect(page.getByText("Map CSV Columns")).toBeVisible({
+    await expect(page.getByTestId("mapping-step-title")).toBeVisible({
       timeout: 10000,
     });
-    await page.getByRole("button", { name: /continue/i }).click();
+    await expect(page.getByTestId("mapping-continue-btn")).toBeEnabled();
+    await page.getByTestId("mapping-continue-btn").click();
 
     // Wait for preview
-    await expect(page.getByText("Preview Import")).toBeVisible({
-      timeout: 10000,
+    await expect(page.getByTestId("preview-step-title")).toBeVisible({
+      timeout: 15000,
     });
 
     // Initially 5 valid, 0 skipped
-    const skippedCount = page.locator(".bg-gray-50.rounded-lg .text-2xl");
-    await expect(skippedCount).toHaveText("0");
+    await expect(page.getByTestId("skipped-count")).toHaveText("0");
 
     // Skip the first row
     const skipButtons = page.getByRole("button", { name: /^skip$/i });
     await skipButtons.first().click();
 
     // Skipped count should increment to 1
-    await expect(skippedCount).toHaveText("1");
+    await expect(page.getByTestId("skipped-count")).toHaveText("1");
 
     // Valid count should decrement to 4
-    const validCount = page.locator(".bg-green-50.rounded-lg .text-2xl");
-    await expect(validCount).toHaveText("4");
+    await expect(page.getByTestId("valid-count")).toHaveText("4");
 
     // Unskip the row (button text changes to "Include")
     const includeButton = page.getByRole("button", { name: /^include$/i });
     await includeButton.first().click();
 
     // Back to 5 valid, 0 skipped
-    await expect(validCount).toHaveText("5");
-    await expect(skippedCount).toHaveText("0");
+    await expect(page.getByTestId("valid-count")).toHaveText("5");
+    await expect(page.getByTestId("skipped-count")).toHaveText("0");
   });
 });
 
@@ -223,47 +235,47 @@ test.describe("Import Wizard - Navigation", () => {
   test("back button on mapping step returns to upload", async ({
     authenticatedPage: page,
   }) => {
-    await page.getByRole("link", { name: /import/i }).click();
-    await page.getByRole("button", { name: /start import/i }).click();
+    await page.getByTestId("nav-import").click();
+    await page.getByTestId("start-import-btn").click();
 
     // Upload CSV to get to mapping
-    const fileInput = page.locator('input[type="file"]');
+    const fileInput = page.getByTestId("file-input");
     await fileInput.setInputFiles(VALID_CSV);
-    await expect(page.getByText("Map CSV Columns")).toBeVisible({
+    await expect(page.getByTestId("mapping-step-title")).toBeVisible({
       timeout: 10000,
     });
 
     // Click Back
-    await page.getByRole("button", { name: /back/i }).click();
+    await page.getByTestId("mapping-back-btn").click();
 
     // Should be back on upload step
-    await expect(page.getByText("Upload CSV File")).toBeVisible();
+    await expect(page.getByTestId("upload-step-title")).toBeVisible();
   });
 
   test("back button on preview step returns to mapping", async ({
     authenticatedPage: page,
   }) => {
-    await page.getByRole("link", { name: /import/i }).click();
-    await page.getByRole("button", { name: /start import/i }).click();
+    await page.getByTestId("nav-import").click();
+    await page.getByTestId("start-import-btn").click();
 
     // Upload CSV
-    const fileInput = page.locator('input[type="file"]');
+    const fileInput = page.getByTestId("file-input");
     await fileInput.setInputFiles(VALID_CSV);
-    await expect(page.getByText("Map CSV Columns")).toBeVisible({
+    await expect(page.getByTestId("mapping-step-title")).toBeVisible({
       timeout: 10000,
     });
 
     // Continue to preview
-    await page.getByRole("button", { name: /continue/i }).click();
-    await expect(page.getByText("Preview Import")).toBeVisible({
+    await page.getByTestId("mapping-continue-btn").click();
+    await expect(page.getByTestId("preview-step-title")).toBeVisible({
       timeout: 10000,
     });
 
     // Click Back
-    await page.getByRole("button", { name: /back/i }).click();
+    await page.getByTestId("preview-back-btn").click();
 
     // Should be back on mapping step
-    await expect(page.getByText("Map CSV Columns")).toBeVisible();
+    await expect(page.getByTestId("mapping-step-title")).toBeVisible();
   });
 });
 
@@ -271,54 +283,53 @@ test.describe("Import Wizard - Error Handling", () => {
   test("CSV with invalid rows shows errors in preview", async ({
     authenticatedPage: page,
   }) => {
-    await page.getByRole("link", { name: /import/i }).click();
-    await page.getByRole("button", { name: /start import/i }).click();
+    await page.getByTestId("nav-import").click();
+    await page.getByTestId("start-import-btn").click();
 
     // Upload the mixed CSV
-    const fileInput = page.locator('input[type="file"]');
+    const fileInput = page.getByTestId("file-input");
     await fileInput.setInputFiles(MIXED_CSV);
 
     // Map columns
-    await expect(page.getByText("Map CSV Columns")).toBeVisible({
+    await expect(page.getByTestId("mapping-step-title")).toBeVisible({
       timeout: 10000,
     });
-    await page.getByRole("button", { name: /continue/i }).click();
+    await page.getByTestId("mapping-continue-btn").click();
 
     // Preview should show some invalid rows
-    await expect(page.getByText("Preview Import")).toBeVisible({
+    await expect(page.getByTestId("preview-step-title")).toBeVisible({
       timeout: 10000,
     });
 
     // Should have at least one invalid row (missing description, invalid date, negative amount)
-    const invalidCount = page.locator(".bg-red-50.rounded-lg .text-2xl");
-    const invalidText = await invalidCount.textContent();
+    const invalidText = await page.getByTestId("invalid-count").textContent();
     expect(Number(invalidText)).toBeGreaterThan(0);
 
     // Validation errors section should be visible
-    await expect(page.getByText("Validation Errors:")).toBeVisible();
+    await expect(page.getByTestId("validation-errors-heading")).toBeVisible();
   });
 
   test("mapping step requires all required fields", async ({
     authenticatedPage: page,
   }) => {
-    await page.getByRole("link", { name: /import/i }).click();
-    await page.getByRole("button", { name: /start import/i }).click();
+    await page.getByTestId("nav-import").click();
+    await page.getByTestId("start-import-btn").click();
 
     // Upload CSV
-    const fileInput = page.locator('input[type="file"]');
+    const fileInput = page.getByTestId("file-input");
     await fileInput.setInputFiles(VALID_CSV);
 
     // Wait for mapping step
-    await expect(page.getByText("Map CSV Columns")).toBeVisible({
+    await expect(page.getByTestId("mapping-step-title")).toBeVisible({
       timeout: 10000,
     });
 
     // Clear the date mapping to make it invalid
-    const dateSelect = page.locator("select").nth(0);
+    const dateSelect = page.getByTestId("mapping-date");
     await dateSelect.selectOption("");
 
     // Continue button should be disabled when required fields are missing
-    const continueButton = page.getByRole("button", { name: /continue/i });
+    const continueButton = page.getByTestId("mapping-continue-btn");
     await expect(continueButton).toBeDisabled();
   });
 });
@@ -328,38 +339,36 @@ test.describe("Import History", () => {
     authenticatedPage: page,
   }) => {
     // First do a full import
-    await page.getByRole("link", { name: /import/i }).click();
-    await page.getByRole("button", { name: /start import/i }).click();
+    await page.getByTestId("nav-import").click();
+    await page.getByTestId("start-import-btn").click();
 
-    const fileInput = page.locator('input[type="file"]');
+    const fileInput = page.getByTestId("file-input");
     await fileInput.setInputFiles(VALID_CSV);
-    await expect(page.getByText("Map CSV Columns")).toBeVisible({
+    await expect(page.getByTestId("mapping-step-title")).toBeVisible({
       timeout: 10000,
     });
-    await page.getByRole("button", { name: /continue/i }).click();
-    await expect(page.getByText("Preview Import")).toBeVisible({
+    await page.getByTestId("mapping-continue-btn").click();
+    await expect(page.getByTestId("preview-step-title")).toBeVisible({
       timeout: 10000,
     });
 
-    const importButton = page.getByRole("button", {
-      name: /import \d+ expenses/i,
-    });
+    const importButton = page.getByTestId("confirm-import-btn");
     await importButton.click();
-    await expect(page.getByText("Import Complete!")).toBeVisible({
+    await expect(page.getByTestId("complete-step-title")).toBeVisible({
       timeout: 15000,
     });
 
     // Go back to import page to check history (navigate away first since we're still on /import with wizard)
-    await page.getByRole("link", { name: /dashboard/i }).click();
-    await page.getByRole("link", { name: /import/i }).click();
-    await expect(
-      page.getByRole("heading", { name: /import expenses/i }),
-    ).toBeVisible();
+    await page.getByTestId("nav-dashboard").click();
+    await page.getByTestId("nav-import").click();
+    await expect(page.getByTestId("import-heading")).toBeVisible();
 
     // Import history should now show the completed import
-    await expect(page.getByText("Import History")).toBeVisible();
-    await expect(page.getByText("valid_import.csv")).toBeVisible({
-      timeout: 5000,
-    });
+    await expect(page.getByTestId("import-history-heading")).toBeVisible();
+    await expect(
+      page
+        .getByTestId("history-filename")
+        .filter({ hasText: "valid_import.csv" }),
+    ).toBeVisible();
   });
 });

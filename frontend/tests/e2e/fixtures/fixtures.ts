@@ -19,23 +19,23 @@ async function registerAndLogin(page: Page) {
 
   await page.goto("/");
   // Should land on login since not authenticated
-  await expect(page.getByRole("heading", { name: /sign in/i })).toBeVisible();
+  await expect(page.getByTestId("auth-heading")).toBeVisible();
 
   // Switch to register mode via the toggle link
-  await page.getByRole("button", { name: /register/i }).click();
-  await expect(
-    page.getByRole("heading", { name: /create your account/i }),
-  ).toBeVisible();
+  await page.getByTestId("auth-toggle-btn").click();
+  await expect(page.getByTestId("auth-heading")).toContainText(
+    /create your account/i,
+  );
 
   // Fill registration form
-  await page.getByPlaceholder("Email address").fill(user.email);
-  await page.getByPlaceholder("Password").fill(user.password);
+  await page.getByTestId("email-input").fill(user.email);
+  await page.getByTestId("password-input").fill(user.password);
 
   // Submit — the submit button text is "Register" in register mode
-  await page.getByRole("button", { name: /^register$/i }).click();
+  await page.getByTestId("auth-submit-btn").click();
 
   // Wait for dashboard to load
-  await expect(page.getByRole("heading", { name: /dashboard/i })).toBeVisible({
+  await expect(page.getByTestId("dashboard-heading")).toBeVisible({
     timeout: 10000,
   });
 
@@ -47,15 +47,15 @@ async function registerAndLogin(page: Page) {
  */
 async function login(page: Page, email: string, password: string) {
   await page.goto("/");
-  await expect(page.getByPlaceholder("Email address")).toBeVisible({
+  await expect(page.getByTestId("email-input")).toBeVisible({
     timeout: 10000,
   });
 
-  await page.getByPlaceholder("Email address").fill(email);
-  await page.getByPlaceholder("Password").fill(password);
-  await page.getByRole("button", { name: /sign in/i }).click();
+  await page.getByTestId("email-input").fill(email);
+  await page.getByTestId("password-input").fill(password);
+  await page.getByTestId("auth-submit-btn").click();
 
-  await expect(page.getByRole("heading", { name: /dashboard/i })).toBeVisible({
+  await expect(page.getByTestId("dashboard-heading")).toBeVisible({
     timeout: 10000,
   });
 }
