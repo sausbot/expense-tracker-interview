@@ -11,11 +11,15 @@ const BACKEND_URL = process.env.CI
 
 export default defineConfig({
   testDir: "./tests/e2e",
+  globalTeardown: "./tests/e2e/fixtures/teardown.ts",
   fullyParallel: false,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   workers: 1,
   reporter: "html",
+  expect: {
+    timeout: 10_000,
+  },
   use: {
     baseURL: BASE_URL,
     trace: "on-first-retry",

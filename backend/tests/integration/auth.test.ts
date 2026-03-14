@@ -8,7 +8,7 @@
  * - POST /auth/login
  */
 
-import { describe, it, expect, beforeAll, beforeEach, afterAll } from "vitest";
+import { describe, it, expect, beforeAll, beforeEach } from "vitest";
 import request from "supertest";
 import app from "../../src/index";
 import db from "../../src/db/knex";
@@ -24,10 +24,6 @@ describe("Auth Routes Integration Tests", () => {
     await db("expenses").del();
     await db("import_history").del();
     await db("import_sessions").del();
-  });
-
-  afterAll(async () => {
-    await db.destroy();
   });
 
   describe("POST /api/auth/register", () => {
