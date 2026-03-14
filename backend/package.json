@@ -11,7 +11,10 @@
     "db:rollback": "knex migrate:rollback --knexfile src/db/knexfile.ts",
     "db:seed": "knex seed:run --knexfile src/db/knexfile.ts",
     "test": "vitest",
-    "test:run": "vitest run"
+    "test:run": "vitest run",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "NODE_ENV=test vitest run tests/integration",
+    "test:all": "npm run test:unit && npm run test:integration"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
@@ -32,6 +35,8 @@
     "@types/jsonwebtoken": "^9.0.5",
     "@types/node": "^20.11.5",
     "@types/pino": "^7.0.4",
+    "@types/supertest": "^7.2.0",
+    "supertest": "^7.2.2",
     "ts-node": "^10.9.2",
     "tsx": "^4.7.0",
     "typescript": "^5.3.3",

@@ -1,0 +1,5 @@
+Date,Description,Amount,Category
+2025-07-01,Valid expense,30.00,Food
+2025-07-02,,15.00,Transport
+invalid-date,Another purchase,20.00,Shopping
+2025-07-04,Negative amount,-5.00,Bills

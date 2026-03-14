@@ -1,12 +1,12 @@
-import { useExpenses, useMonthlyTotal } from '../hooks/useExpenses';
+import { useState } from 'react';
+import { useExpenses, useMonthlyTotal, useDeleteExpense, useUpdateExpense } from '../hooks/useExpenses';
 import { ExpenseList } from '../components/ExpenseList';
+import { Confirm } from '../components/Confirm';
+import { ExpenseForm } from '../components/ExpenseForm';
+import { Modal } from '../components/Modal';
 import { DollarSign, TrendingUp, TrendingDown, Receipt } from 'lucide-react';
 
-interface DashboardProps {
-  onEditExpense: (expense: { id: number }) => void;
-}
-
-export function Dashboard({ onEditExpense }: DashboardProps) {
+export function Dashboard() {
   const { data: expenses, isLoading: expensesLoading } = useExpenses();
   const { data: monthlyTotal, isLoading: totalLoading } = useMonthlyTotal();
 
@@ -18,6 +18,11 @@ export function Dashboard({ onEditExpense }: DashboardProps) {
   );
 
   const recentExpenses = expenses?.slice(0, 5) || [];
+  const deleteExpense = useDeleteExpense();
+  const updateExpense = useUpdateExpense();
+  const [deleteConfirmId, setDeleteConfirmId] = useState<number | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [editingExpense, setEditingExpense] = useState<any | null>(null);
   const totalExpenses = expenses?.length || 0;
 
   const monthName = new Date().toLocaleDateString('en-US', { month: 'long' });
@@ -29,7 +34,7 @@ export function Dashboard({ onEditExpense }: DashboardProps) {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
+      <h1 data-testid="dashboard-heading" className="text-2xl font-bold text-gray-900">Dashboard</h1>
 
       {/* Stats */}
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
@@ -41,10 +46,10 @@ export function Dashboard({ onEditExpense }: DashboardProps) {
               </div>
               <div className="ml-5 w-0 flex-1">
                 <dl>
-                  <dt className="text-sm font-medium text-gray-500 truncate">
+                  <dt data-testid="monthly-spending-label" className="text-sm font-medium text-gray-500 truncate">
                     {monthName} Spending
                   </dt>
-                  <dd className="text-lg font-semibold text-gray-900">
+                  <dd data-testid="monthly-spending-value" className="text-lg font-semibold text-gray-900">
                     {totalLoading ? '...' : `$${monthlyTotal?.total.toFixed(2) || '0.00'}`}
                   </dd>
                   {!totalLoading && !lastMonthLoading && previousTotal > 0 && (
@@ -71,8 +76,8 @@ export function Dashboard({ onEditExpense }: DashboardProps) {
               </div>
               <div className="ml-5 w-0 flex-1">
                 <dl>
-                  <dt className="text-sm font-medium text-gray-500 truncate">Total Expenses</dt>
-                  <dd className="text-lg font-semibold text-gray-900">
+                  <dt data-testid="total-expenses-label" className="text-sm font-medium text-gray-500 truncate">Total Expenses</dt>
+                  <dd data-testid="total-expenses-value" className="text-lg font-semibold text-gray-900">
                     {expensesLoading ? '...' : totalExpenses}
                   </dd>
                 </dl>
@@ -89,8 +94,8 @@ export function Dashboard({ onEditExpense }: DashboardProps) {
               </div>
               <div className="ml-5 w-0 flex-1">
                 <dl>
-                  <dt className="text-sm font-medium text-gray-500 truncate">Avg per Expense</dt>
-                  <dd className="text-lg font-semibold text-gray-900">
+                  <dt data-testid="avg-expense-label" className="text-sm font-medium text-gray-500 truncate">Avg per Expense</dt>
+                  <dd data-testid="avg-expense-value" className="text-lg font-semibold text-gray-900">
                     {expensesLoading || !expenses?.length
                       ? '$0.00'
                       : `$${(expenses.reduce((sum, e) => sum + e.amount, 0) / expenses.length).toFixed(2)}`}
@@ -104,17 +109,65 @@ export function Dashboard({ onEditExpense }: DashboardProps) {
 
       {/* Recent Expenses */}
       <div>
-        <h2 className="text-lg font-medium text-gray-900 mb-4">Recent Expenses</h2>
+        <h2 data-testid="recent-expenses-heading" className="text-lg font-medium text-gray-900 mb-4">Recent Expenses</h2>
         {expensesLoading ? (
           <div className="text-center py-8 text-gray-500">Loading...</div>
         ) : (
           <ExpenseList
             expenses={recentExpenses}
-            onEdit={onEditExpense}
-            onDelete={() => {}}
+            onEdit={(expense) => {
+              setEditingExpense(expense);
+              setIsModalOpen(true);
+            }}
+            onDelete={(id) => setDeleteConfirmId(id)}
           />
         )}
       </div>
+
+      <Confirm
+        isOpen={deleteConfirmId !== null}
+        onClose={() => setDeleteConfirmId(null)}
+        onConfirm={() => {
+          if (!deleteConfirmId) return;
+          deleteExpense.mutate(deleteConfirmId, {
+            onSuccess: () => setDeleteConfirmId(null),
+          });
+        }}
+        isPending={deleteExpense.isPending}
+        title="Delete Expense"
+        message="Are you sure you want to delete this expense? This action cannot be undone."
+        confirmLabel="Delete"
+      />
+      {/* Edit modal for dashboard recent items */}
+      <Modal
+        isOpen={isModalOpen}
+        onClose={() => {
+          setIsModalOpen(false);
+          setEditingExpense(null);
+        }}
+        title={editingExpense ? 'Edit Expense' : 'Edit Expense'}
+      >
+        <ExpenseForm
+          onSubmit={(data) => {
+            if (!editingExpense) return;
+            updateExpense.mutate(
+              { id: editingExpense.id, data },
+              {
+                onSuccess: () => {
+                  setIsModalOpen(false);
+                  setEditingExpense(null);
+                },
+              }
+            );
+          }}
+          onCancel={() => {
+            setIsModalOpen(false);
+            setEditingExpense(null);
+          }}
+          initialData={editingExpense || undefined}
+          isLoading={updateExpense.isPending}
+        />
+      </Modal>
     </div>
   );
 }

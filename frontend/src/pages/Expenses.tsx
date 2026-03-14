@@ -4,6 +4,7 @@ import { useExpenses, useCreateExpense, useUpdateExpense, useDeleteExpense } fro
 import { ExpenseList } from '../components/ExpenseList';
 import { ExpenseForm } from '../components/ExpenseForm';
 import { Modal } from '../components/Modal';
+import { Confirm }  from '../components/Confirm';
 import type { Expense, CreateExpenseData } from '../types';
 
 type DatePreset = 'all' | 'this-month' | 'last-month' | 'last-12-months' | 'custom';
@@ -114,8 +115,9 @@ export function Expenses() {
   return (
     <div className="space-y-6">
       <div className="flex justify-between items-center">
-        <h1 className="text-2xl font-bold text-gray-900">Expenses</h1>
+        <h1 data-testid="expenses-heading" className="text-2xl font-bold text-gray-900">Expenses</h1>
         <button
+          data-testid="add-expense-btn"
           onClick={handleCreate}
           className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700"
         >
@@ -131,6 +133,7 @@ export function Expenses() {
             <Search className="h-5 w-5 text-gray-400" />
           </div>
           <input
+            data-testid="search-input"
             type="text"
             placeholder="Search expenses..."
             value={searchQuery}
@@ -143,7 +146,7 @@ export function Expenses() {
         <div className="bg-white p-4 rounded-lg shadow-sm border border-gray-200">
           <div className="flex items-center gap-2 mb-3">
             <Calendar className="h-4 w-4 text-gray-500" />
-            <span className="text-sm font-medium text-gray-700">Date Range</span>
+            <span data-testid="date-range-label" className="text-sm font-medium text-gray-700">Date Range</span>
           </div>
 
           {/* Preset buttons */}
@@ -157,6 +160,7 @@ export function Expenses() {
             ].map(({ key, label }) => (
               <button
                 key={key}
+                data-testid={`date-preset-${key}`}
                 onClick={() => setDatePreset(key as DatePreset)}
                 className={`px-3 py-1.5 text-sm font-medium rounded-md transition-colors ${
                   datePreset === key
@@ -177,6 +181,7 @@ export function Expenses() {
                 <input
                   type="date"
                   id="startDate"
+                  data-testid="start-date-input"
                   value={customStartDate}
                   onChange={(e) => setCustomStartDate(e.target.value)}
                   className="px-3 py-1.5 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500"
@@ -187,6 +192,7 @@ export function Expenses() {
                 <input
                   type="date"
                   id="endDate"
+                  data-testid="end-date-input"
                   value={customEndDate}
                   onChange={(e) => setCustomEndDate(e.target.value)}
                   className="px-3 py-1.5 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500"
@@ -238,33 +244,15 @@ export function Expenses() {
         />
       </Modal>
 
-      {/* Delete Confirmation Modal */}
-      <Modal
+      <Confirm
         isOpen={deleteConfirmId !== null}
         onClose={() => setDeleteConfirmId(null)}
+        onConfirm={confirmDelete}
+        isPending={deleteExpense.isPending}
         title="Delete Expense"
-      >
-        <div className="space-y-4">
-          <p className="text-sm text-gray-500">
-            Are you sure you want to delete this expense? This action cannot be undone.
-          </p>
-          <div className="flex justify-end space-x-3">
-            <button
-              onClick={() => setDeleteConfirmId(null)}
-              className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50"
-            >
-              Cancel
-            </button>
-            <button
-              onClick={confirmDelete}
-              disabled={deleteExpense.isPending}
-              className="px-4 py-2 text-sm font-medium text-white bg-red-600 border border-transparent rounded-md hover:bg-red-700 disabled:opacity-50"
-            >
-              {deleteExpense.isPending ? 'Deleting...' : 'Delete'}
-            </button>
-          </div>
-        </div>
-      </Modal>
+        message="Are you sure you want to delete this expense? This action cannot be undone."
+        confirmLabel="Delete"
+      />
     </div>
   );
 }

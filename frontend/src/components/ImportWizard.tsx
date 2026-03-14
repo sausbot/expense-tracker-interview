@@ -154,6 +154,7 @@ export function ImportWizard({ onComplete, onCancel }: ImportWizardProps) {
                 )}
               </div>
               <span
+                data-testid={`step-${step.key}`}
                 className={`ml-2 text-sm font-medium ${
                   index <= currentStepIndex ? 'text-gray-900' : 'text-gray-500'
                 }`}
@@ -222,6 +223,7 @@ export function ImportWizard({ onComplete, onCancel }: ImportWizardProps) {
       {currentStep !== 'complete' && (
         <div className="border-t border-gray-200 px-6 py-4">
           <button
+            data-testid="cancel-import-btn"
             onClick={onCancel}
             className="text-sm text-gray-500 hover:text-gray-700"
           >
@@ -243,12 +245,12 @@ function UploadStep({ onFileSelect, isLoading }: UploadStepProps) {
   return (
     <div className="text-center py-8">
       <Upload className="mx-auto h-12 w-12 text-gray-400" />
-      <h3 className="mt-4 text-lg font-medium text-gray-900">Upload CSV File</h3>
+      <h3 data-testid="upload-step-title" className="mt-4 text-lg font-medium text-gray-900">Upload CSV File</h3>
       <p className="mt-2 text-sm text-gray-500">
         Select a CSV file containing your expenses to import
       </p>
       <div className="mt-6">
-        <label className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 cursor-pointer disabled:opacity-50">
+        <label data-testid="select-file-label" className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 cursor-pointer disabled:opacity-50">
           {isLoading ? (
             'Processing...'
           ) : (
@@ -258,6 +260,7 @@ function UploadStep({ onFileSelect, isLoading }: UploadStepProps) {
             </>
           )}
           <input
+            data-testid="file-input"
             type="file"
             accept=".csv"
             onChange={onFileSelect}
@@ -300,14 +303,14 @@ function MappingStep({
 
   return (
     <div>
-      <h3 className="text-lg font-medium text-gray-900 mb-4">Map CSV Columns</h3>
+      <h3 data-testid="mapping-step-title" className="text-lg font-medium text-gray-900 mb-4">Map CSV Columns</h3>
       <p className="text-sm text-gray-500 mb-6">
         Match your CSV columns to the expense fields. We've suggested mappings based on your
         column names.
       </p>
 
       {/* Sample Data Preview */}
-      <div className="mb-6 overflow-x-auto">
+      <div data-testid="sample-data" className="mb-6 overflow-x-auto">
         <p className="text-sm font-medium text-gray-700 mb-2">Sample Data:</p>
         <table className="min-w-full text-sm border border-gray-200">
           <thead className="bg-gray-50">
@@ -341,6 +344,7 @@ function MappingStep({
               {field.label} {field.required && <span className="text-red-500">*</span>}
             </label>
             <select
+              data-testid={`mapping-${field.key}`}
               value={mapping[field.key] || ''}
               onChange={(e) =>
                 onMappingChange({ ...mapping, [field.key]: e.target.value })
@@ -361,6 +365,7 @@ function MappingStep({
       {/* Actions */}
       <div className="mt-6 flex justify-between">
         <button
+          data-testid="mapping-back-btn"
           onClick={onBack}
           className="inline-flex items-center px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50"
         >
@@ -368,6 +373,7 @@ function MappingStep({
           Back
         </button>
         <button
+          data-testid="mapping-continue-btn"
           onClick={onSubmit}
           disabled={isLoading || !mapping.date || !mapping.amount || !mapping.description}
           className="inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-indigo-600 border border-transparent rounded-md hover:bg-indigo-700 disabled:opacity-50"
@@ -404,20 +410,20 @@ function PreviewStep({
 }: PreviewStepProps) {
   return (
     <div>
-      <h3 className="text-lg font-medium text-gray-900 mb-4">Preview Import</h3>
+      <h3 data-testid="preview-step-title" className="text-lg font-medium text-gray-900 mb-4">Preview Import</h3>
 
       {/* Summary Stats */}
       <div className="grid grid-cols-3 gap-4 mb-6">
-        <div className="bg-green-50 rounded-lg p-4 text-center">
-          <div className="text-2xl font-bold text-green-600">{validCount}</div>
+        <div data-testid="valid-rows-stat" className="bg-green-50 rounded-lg p-4 text-center">
+          <div data-testid="valid-count" className="text-2xl font-bold text-green-600">{validCount}</div>
           <div className="text-sm text-green-700">Valid Rows</div>
         </div>
-        <div className="bg-red-50 rounded-lg p-4 text-center">
-          <div className="text-2xl font-bold text-red-600">{invalidCount}</div>
+        <div data-testid="invalid-rows-stat" className="bg-red-50 rounded-lg p-4 text-center">
+          <div data-testid="invalid-count" className="text-2xl font-bold text-red-600">{invalidCount}</div>
           <div className="text-sm text-red-700">Invalid Rows</div>
         </div>
-        <div className="bg-gray-50 rounded-lg p-4 text-center">
-          <div className="text-2xl font-bold text-gray-600">{skippedCount}</div>
+        <div data-testid="skipped-rows-stat" className="bg-gray-50 rounded-lg p-4 text-center">
+          <div data-testid="skipped-count" className="text-2xl font-bold text-gray-600">{skippedCount}</div>
           <div className="text-sm text-gray-700">Skipped</div>
         </div>
       </div>
@@ -491,6 +497,7 @@ function PreviewStep({
                   <td className="px-4 py-2 text-sm">{row.category || 'Other'}</td>
                   <td className="px-4 py-2">
                     <button
+                      data-testid={`row-${row.rowIndex}-toggle`}
                       onClick={() => onSkipRow(row.rowIndex, !row.skipped)}
                       disabled={isLoading}
                       className="text-xs text-indigo-600 hover:text-indigo-800 disabled:opacity-50"
@@ -508,7 +515,7 @@ function PreviewStep({
       {/* Error Details */}
       {invalidCount > 0 && (
         <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg">
-          <h4 className="text-sm font-medium text-red-800 mb-2">Validation Errors:</h4>
+          <h4 data-testid="validation-errors-heading" className="text-sm font-medium text-red-800 mb-2">Validation Errors:</h4>
           <ul className="text-sm text-red-700 space-y-1">
             {parsedRows
               .filter((r) => !r.skipped && r.errors.length > 0)
@@ -531,6 +538,7 @@ function PreviewStep({
       {/* Actions */}
       <div className="flex justify-between">
         <button
+          data-testid="preview-back-btn"
           onClick={onBack}
           disabled={isLoading}
           className="inline-flex items-center px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 disabled:opacity-50"
@@ -539,6 +547,7 @@ function PreviewStep({
           Back
         </button>
         <button
+          data-testid="confirm-import-btn"
           onClick={onConfirm}
           disabled={isLoading || validCount === 0}
           className="inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-indigo-600 border border-transparent rounded-md hover:bg-indigo-700 disabled:opacity-50"
@@ -570,9 +579,9 @@ function CompleteStep({ importedCount, skippedCount, onDone }: CompleteStepProps
       <div className="mx-auto flex items-center justify-center w-16 h-16 rounded-full bg-green-100">
         <Check className="w-8 h-8 text-green-600" />
       </div>
-      <h3 className="mt-4 text-lg font-medium text-gray-900">Import Complete!</h3>
-      <p className="mt-2 text-sm text-gray-500">
-        Successfully imported <span className="font-semibold">{importedCount}</span> expenses
+      <h3 data-testid="complete-step-title" className="mt-4 text-lg font-medium text-gray-900">Import Complete!</h3>
+      <p data-testid="import-summary" className="mt-2 text-sm text-gray-500">
+        Successfully imported <span data-testid="imported-count" className="font-semibold">{importedCount}</span> expenses
         {skippedCount > 0 && (
           <span>
             {' '}
@@ -582,6 +591,7 @@ function CompleteStep({ importedCount, skippedCount, onDone }: CompleteStepProps
       </p>
       <div className="mt-6">
         <button
+          data-testid="view-expenses-btn"
           onClick={onDone}
           className="inline-flex items-center px-6 py-2 text-sm font-medium text-white bg-indigo-600 border border-transparent rounded-md hover:bg-indigo-700"
         >
