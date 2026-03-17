@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Extraction Report — 2026-03-17T22:28:41</title>
+  <style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8fafc; color: #1e293b; padding: 24px; max-width: 1200px; margin: 0 auto; }
+  h1 { font-size: 1.8em; margin-bottom: 4px; }
+  h2 { font-size: 1.3em; margin: 24px 0 12px; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px; }
+  h3 { font-size: 1.1em; margin: 16px 0 8px; }
+  h4 { font-size: 1em; margin: 12px 0 6px; }
+  .subtitle { color: #64748b; margin-bottom: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 16px; background: #fff; border-radius: 6px; overflow: hidden; }
+  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid #e2e8f0; }
+  th { background: #f1f5f9; font-weight: 600; font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.03em; }
+  table.small th, table.small td { padding: 4px 8px; font-size: 0.85em; }
+  code { background: #f1f5f9; padding: 1px 4px; border-radius: 3px; font-size: 0.9em; }
+  ul { margin: 4px 0 12px 20px; }
+  section { margin-bottom: 16px; }
+</style>
+</head>
+<body>
+  <h1>LLM Email Eval Extraction Report</h1>
+  <p class="subtitle">Generated at 2026-03-17T22:28:41.972Z | 3 dataset(s)</p>
+  <section><h2>Summary Dashboard</h2><div class="grid">
+      <div class="card">
+        <h3>golden</h3>
+        <p>Duration: 4.6s</p>
+        
+        <p>Extraction Composite: <strong>95.8%</strong> <span style="background:#22c55e;color:#fff;padding:2px 10px;border-radius:4px;font-weight:600;">Excellent</span></p>
+      </div>
+    
+      <div class="card">
+        <h3>mock</h3>
+        <p>Duration: 3.9s</p>
+        
+        <p>Extraction Composite: <strong>96.9%</strong> <span style="background:#22c55e;color:#fff;padding:2px 10px;border-radius:4px;font-weight:600;">Excellent</span></p>
+      </div>
+    
+      <div class="card">
+        <h3>edge</h3>
+        <p>Duration: 4.1s</p>
+        
+        <p>Extraction Composite: <strong>89.1%</strong> <span style="background:#3b82f6;color:#fff;padding:2px 10px;border-radius:4px;font-weight:600;">Good</span></p>
+      </div>
+    </div></section>
+    <section>
+      <h2>Extraction Results — golden</h2>
+      <p>Grade: <span style="background:#22c55e;color:#fff;padding:2px 10px;border-radius:4px;font-weight:600;">Excellent</span></p>
+      <table>
+        <thead><tr><th>Metric</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>Expense Precision</td><td>100.0%</td></tr>
+          <tr><td>Expense Recall</td><td>100.0%</td></tr>
+          <tr><td>Expense F1</td><td>100.0%</td></tr>
+          <tr><td>Mean Composite Score</td><td>95.8%</td></tr>
+          <tr><td>Total Expected</td><td>10</td></tr>
+          <tr><td>Total Extracted</td><td>10</td></tr>
+          <tr><td>Total Matched</td><td>10</td></tr>
+          <tr><td>Hallucinated</td><td>0</td></tr>
+          <tr><td>Missed</td><td>0</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Field Accuracy Heatmap</h3>
+      <table>
+        <thead><tr><th>Field</th><th>Accuracy</th><th>Bar</th></tr></thead>
+        <tbody>
+          
+            <tr>
+              <td>amount</td>
+              <td>100.0%</td>
+              <td><div style="background:#22c55e;width:200px;height:18px;border-radius:3px;"></div></td>
+            </tr>
+          
+            <tr>
+              <td>date</td>
+              <td>100.0%</td>
+              <td><div style="background:#22c55e;width:200px;height:18px;border-radius:3px;"></div></td>
+            </tr>
+          
+            <tr>
+              <td>category</td>
+              <td>100.0%</td>
+              <td><div style="background:#22c55e;width:200px;height:18px;border-radius:3px;"></div></td>
+            </tr>
+          
+            <tr>
+              <td>merchant</td>
+              <td>100.0%</td>
+              <td><div style="background:#22c55e;width:200px;height:18px;border-radius:3px;"></div></td>
+            </tr>
+          
+            <tr>
+              <td>description</td>
+              <td>58.1%</td>
+              <td><div style="background:#ef4444;width:116px;height:18px;border-radius:3px;"></div></td>
+            </tr>
+          
+        </tbody>
+      </table>
+
+      <h3>Per-Email Breakdown</h3>
+      <table class="small">
+        <thead>
+          <tr><th>Email ID</th><th>Subject</th><th>Expected</th><th>Extracted</th><th>Matched</th><th>Halluc.</th><th>Missed</th><th>F1</th><th>Composite</th></tr>
+        </thead>
+        <tbody>
+    <tr>
+      <td title="hp0001"><code>hp0001…</code></td>
+      <td>Your receipt from Bright Cafe</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>100.0%</td>
+      <td>100.0%</td>
+    </tr>
+  
+    <tr>
+      <td title="hp0002"><code>hp0002…</code></td>
+      <td>Fuel purchase - QuickFuel</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>100.0%</td>
+      <td>100.0%</td>
+    </tr>
+  
+    <tr>
+      <td title="hp0003"><code>hp0003…</code></td>
+      <td>Your order is confirmed</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>100.0%</td>
+      <td>93.4%</td>
+    </tr>
+  
+    <tr>
+      <td title="hp0004"><code>hp0004…</code></td>
+      <td>Grocery receipt</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>100.0%</td>
+      <td>93.5%</td>
+    </tr>
+  
+    <tr>
+      <td title="hp0005"><code>hp0005…</code></td>
+      <td>Your e-ticket - AirLine Co</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>100.0%</td>
+      <td>92.1%</td>
+    </tr>
+  
+    <tr>
+      <td title="hp0006"><code>hp0006…</code></td>
+      <td>Order confirmation - FlowerShop</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>100.0%</td>
+      <td>92.1%</td>
+    </tr>
+  
+    <tr>
+      <td title="hp0007"><code>hp0007…</code></td>
+      <td>Your monthly bill - UtilityCo</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>100.0%</td>
+      <td>100.0%</td>
+    </tr>
+  
+    <tr>
+      <td title="hp0008"><code>hp0008…</code></td>
+      <td>Ticket confirmation - CinemaPlus</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>100.0%</td>
+      <td>96.8%</td>
+    </tr>
+  
+    <tr>
+      <td title="hp0009"><code>hp0009…</code></td>
+      <td>Invoice - StationeryStore</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>100.0%</td>
+      <td>91.9%</td>
+    </tr>
+  
+    <tr>
+      <td title="hp0010"><code>hp0010…</code></td>
+      <td>Your receipt from RideShare</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>100.0%</td>
+      <td>98.2%</td>
+    </tr>
+  </tbody>
+      </table>
+    </section>
+  
+    <section>
+      <h2>Extraction Results — mock</h2>
+      <p>Grade: <span style="background:#22c55e;color:#fff;padding:2px 10px;border-radius:4px;font-weight:600;">Excellent</span></p>
+      <table>
+        <thead><tr><th>Metric</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>Expense Precision</td><td>100.0%</td></tr>
+          <tr><td>Expense Recall</td><td>85.7%</td></tr>
+          <tr><td>Expense F1</td><td>92.3%</td></tr>
+          <tr><td>Mean Composite Score</td><td>96.9%</td></tr>
+          <tr><td>Total Expected</td><td>7</td></tr>
+          <tr><td>Total Extracted</td><td>6</td></tr>
+          <tr><td>Total Matched</td><td>6</td></tr>
+          <tr><td>Hallucinated</td><td>0</td></tr>
+          <tr><td>Missed</td><td>1</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Field Accuracy Heatmap</h3>
+      <table>
+        <thead><tr><th>Field</th><th>Accuracy</th><th>Bar</th></tr></thead>
+        <tbody>
+          
+            <tr>
+              <td>amount</td>
+              <td>100.0%</td>
+              <td><div style="background:#22c55e;width:200px;height:18px;border-radius:3px;"></div></td>
+            </tr>
+          
+            <tr>
+              <td>date</td>
+              <td>100.0%</td>
+              <td><div style="background:#22c55e;width:200px;height:18px;border-radius:3px;"></div></td>
+            </tr>
+          
+            <tr>
+              <td>category</td>
+              <td>100.0%</td>
+              <td><div style="background:#22c55e;width:200px;height:18px;border-radius:3px;"></div></td>
+            </tr>
+          
+            <tr>
+              <td>merchant</td>
+              <td>91.7%</td>
+              <td><div style="background:#22c55e;width:183px;height:18px;border-radius:3px;"></div></td>
+            </tr>
+          
+            <tr>
+              <td>description</td>
+              <td>85.5%</td>
+              <td><div style="background:#22c55e;width:171px;height:18px;border-radius:3px;"></div></td>
+            </tr>
+          
+        </tbody>
+      </table>
+
+      <h3>Per-Email Breakdown</h3>
+      <table class="small">
+        <thead>
+          <tr><th>Email ID</th><th>Subject</th><th>Expected</th><th>Extracted</th><th>Matched</th><th>Halluc.</th><th>Missed</th><th>F1</th><th>Composite</th></tr>
+        </thead>
+        <tbody>
+    <tr>
+      <td title="19c0276a5d30f977"><code>19c0276a5d30…</code></td>
+      <td>Payment Confirmation</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>100.0%</td>
+      <td>82.1%</td>
+    </tr>
+  
+    <tr>
+      <td title="19be65509aa23ce8"><code>19be65509aa2…</code></td>
+      <td>Ordered: "Medline Standard Aluminum..."</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>100.0%</td>
+      <td>100.0%</td>
+    </tr>
+  
+    <tr>
+      <td title="19bd20ce7f5635d5"><code>19bd20ce7f56…</code></td>
+      <td>Ordered: "Hefty Basics Freezer..."</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>100.0%</td>
+      <td>100.0%</td>
+    </tr>
+  
+    <tr>
+      <td title="19b2f515907ed30a"><code>19b2f515907e…</code></td>
+      <td>Your Making Dream order has been receive</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>100.0%</td>
+      <td>100.0%</td>
+    </tr>
+  
+    <tr>
+      <td title="19ae9427e28a18bb"><code>19ae9427e28a…</code></td>
+      <td>Ordered: "Pampers Baby Wipes..." and 1 m</td>
+      <td>3</td>
+      <td>2</td>
+      <td>2</td>
+      <td>0</td>
+      <td>1</td>
+      <td>80.0%</td>
+      <td>99.6%</td>
+    </tr>
+  </tbody>
+      </table>
+    </section>
+  
+    <section>
+      <h2>Extraction Results — edge</h2>
+      <p>Grade: <span style="background:#3b82f6;color:#fff;padding:2px 10px;border-radius:4px;font-weight:600;">Good</span></p>
+      <table>
+        <thead><tr><th>Metric</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>Expense Precision</td><td>100.0%</td></tr>
+          <tr><td>Expense Recall</td><td>100.0%</td></tr>
+          <tr><td>Expense F1</td><td>100.0%</td></tr>
+          <tr><td>Mean Composite Score</td><td>89.1%</td></tr>
+          <tr><td>Total Expected</td><td>8</td></tr>
+          <tr><td>Total Extracted</td><td>8</td></tr>
+          <tr><td>Total Matched</td><td>8</td></tr>
+          <tr><td>Hallucinated</td><td>0</td></tr>
+          <tr><td>Missed</td><td>0</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Field Accuracy Heatmap</h3>
+      <table>
+        <thead><tr><th>Field</th><th>Accuracy</th><th>Bar</th></tr></thead>
+        <tbody>
+          
+            <tr>
+              <td>amount</td>
+              <td>100.0%</td>
+              <td><div style="background:#22c55e;width:200px;height:18px;border-radius:3px;"></div></td>
+            </tr>
+          
+            <tr>
+              <td>date</td>
+              <td>100.0%</td>
+              <td><div style="background:#22c55e;width:200px;height:18px;border-radius:3px;"></div></td>
+            </tr>
+          
+            <tr>
+              <td>category</td>
+              <td>87.5%</td>
+              <td><div style="background:#22c55e;width:175px;height:18px;border-radius:3px;"></div></td>
+            </tr>
+          
+            <tr>
+              <td>merchant</td>
+              <td>97.9%</td>
+              <td><div style="background:#22c55e;width:196px;height:18px;border-radius:3px;"></div></td>
+            </tr>
+          
+            <tr>
+              <td>description</td>
+              <td>20.5%</td>
+              <td><div style="background:#ef4444;width:41px;height:18px;border-radius:3px;"></div></td>
+            </tr>
+          
+        </tbody>
+      </table>
+
+      <h3>Per-Email Breakdown</h3>
+      <table class="small">
+        <thead>
+          <tr><th>Email ID</th><th>Subject</th><th>Expected</th><th>Extracted</th><th>Matched</th><th>Halluc.</th><th>Missed</th><th>F1</th><th>Composite</th></tr>
+        </thead>
+        <tbody>
+    <tr>
+      <td title="ec0001"><code>ec0001…</code></td>
+      <td>Order confirmation - EuroShop</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>100.0%</td>
+      <td>93.5%</td>
+    </tr>
+  
+    <tr>
+      <td title="ec0003"><code>ec0003…</code></td>
+      <td>Order shipped - Amaz0n</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>100.0%</td>
+      <td>88.2%</td>
+    </tr>
+  
+    <tr>
+      <td title="ec0005"><code>ec0005…</code></td>
+      <td>Receipt - LocalStore</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>100.0%</td>
+      <td>92.4%</td>
+    </tr>
+  
+    <tr>
+      <td title="ec0008"><code>ec0008…</code></td>
+      <td>Your order details - MegaMart</td>
+      <td>3</td>
+      <td>3</td>
+      <td>3</td>
+      <td>0</td>
+      <td>0</td>
+      <td>100.0%</td>
+      <td>84.7%</td>
+    </tr>
+  
+    <tr>
+      <td title="ec0009"><code>ec0009…</code></td>
+      <td>Billing notice</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>100.0%</td>
+      <td>94.0%</td>
+    </tr>
+  
+    <tr>
+      <td title="ec0010"><code>ec0010…</code></td>
+      <td>Receipt from CoffeeStand</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>100.0%</td>
+      <td>90.9%</td>
+    </tr>
+  </tbody>
+      </table>
+    </section>
+  
+    <section>
+      <h2>Latency &amp; Cost</h2>
+      <table>
+        <thead><tr><th>Metric</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>Avg Response Time</td><td>4200 ms</td></tr>
+          <tr><td>P95 Response Time</td><td>4619 ms</td></tr>
+          <tr><td>Total Tokens</td><td>0</td></tr>
+          <tr><td>Estimated Total Cost</td><td>$0.0000</td></tr>
+        </tbody>
+      </table>
+      <h3>Per-Call Details</h3>
+      <table class="small">
+        <thead><tr><th>Function</th><th>Time</th><th>Prompt Tokens</th><th>Completion</th><th>Total</th><th>Est. Cost</th></tr></thead>
+        <tbody>
+    <tr>
+      <td>extractExpensesFromEmails</td>
+      <td>4619 ms</td>
+      <td>—</td>
+      <td>—</td>
+      <td>—</td>
+      <td>—</td>
+    </tr>
+  
+    <tr>
+      <td>extractExpensesFromEmails</td>
+      <td>3921 ms</td>
+      <td>—</td>
+      <td>—</td>
+      <td>—</td>
+      <td>—</td>
+    </tr>
+  
+    <tr>
+      <td>extractExpensesFromEmails</td>
+      <td>4060 ms</td>
+      <td>—</td>
+      <td>—</td>
+      <td>—</td>
+      <td>—</td>
+    </tr>
+  </tbody>
+      </table>
+    </section>
+  
+</body>
+</html>

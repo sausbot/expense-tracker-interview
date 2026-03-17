@@ -1,0 +1,125 @@
+[
+  {
+    "timestamp": "2026-03-17T22:28:30.843Z",
+    "datasetName": "golden",
+    "classification": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "truePositives": [
+        "hp0001",
+        "hp0002",
+        "hp0003",
+        "hp0004",
+        "hp0005",
+        "hp0006",
+        "hp0007",
+        "hp0008",
+        "hp0009",
+        "hp0010"
+      ],
+      "falsePositives": [],
+      "falseNegatives": [],
+      "trueNegatives": [],
+      "total": 10
+    },
+    "llmCalls": [
+      {
+        "functionName": "filterReceiptEmails",
+        "responseTimeMs": 1510.9580240026116
+      }
+    ],
+    "durationMs": 1510.9580240026116
+  },
+  {
+    "timestamp": "2026-03-17T22:28:31.889Z",
+    "datasetName": "mock",
+    "classification": {
+      "precision": 0.3333333333333333,
+      "recall": 0.2,
+      "f1": 0.25,
+      "truePositives": [
+        "19c0276a5d30f977"
+      ],
+      "falsePositives": [
+        "19b419072a0756df",
+        "19b097b2022cc3c0"
+      ],
+      "falseNegatives": [
+        "19be65509aa23ce8",
+        "19bd20ce7f5635d5",
+        "19b2f515907ed30a",
+        "19ae9427e28a18bb"
+      ],
+      "trueNegatives": [
+        "19c0f6767b4b28a6",
+        "19c054aa96b15d3d",
+        "19c03fbcdb5b9f09",
+        "19bf05c8c7f135e7",
+        "19be777b260a586f",
+        "19bc2a28a3192811",
+        "19bc299a7d199653",
+        "19bc21da6624765f",
+        "19bc1fbf02218888",
+        "19ba8d922d8a3595",
+        "19ba51783f6ff0ef",
+        "19ba50c2cb5b9664",
+        "19b999e6eb90a2ff",
+        "19b768fa1f30cfdf",
+        "19b74d1a70ca665b",
+        "19b2a0f84d22e433",
+        "19ae4c6f5e03c8d4",
+        "19ae354386f167ce",
+        "19b7665c25b06d5c",
+        "19b60011b60e1518",
+        "19b5d009360e96a0",
+        "19c01b74af540a05",
+        "19b999dcab1f3255",
+        "19ae6ef8678ff5e2",
+        "19bf8b5d56a7f5aa"
+      ],
+      "total": 32
+    },
+    "llmCalls": [
+      {
+        "functionName": "filterReceiptEmails",
+        "responseTimeMs": 1036.052159000188
+      }
+    ],
+    "durationMs": 1036.052159000188
+  },
+  {
+    "timestamp": "2026-03-17T22:28:32.762Z",
+    "datasetName": "edge",
+    "classification": {
+      "precision": 0.8571428571428571,
+      "recall": 1,
+      "f1": 0.923076923076923,
+      "truePositives": [
+        "ec0001",
+        "ec0003",
+        "ec0005",
+        "ec0008",
+        "ec0009",
+        "ec0010"
+      ],
+      "falsePositives": [
+        "ec0002"
+      ],
+      "falseNegatives": [],
+      "trueNegatives": [
+        "ec0004",
+        "ec0006",
+        "ec0007"
+      ],
+      "total": 10
+    },
+    "llmCalls": [
+      {
+        "functionName": "filterReceiptEmails",
+        "responseTimeMs": 869.7724990025163
+      }
+    ],
+    "durationMs": 869.7724990025163
+  }
+]

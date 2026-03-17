@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Classification Report — 2026-03-17T22:28:32</title>
+  <style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8fafc; color: #1e293b; padding: 24px; max-width: 1200px; margin: 0 auto; }
+  h1 { font-size: 1.8em; margin-bottom: 4px; }
+  h2 { font-size: 1.3em; margin: 24px 0 12px; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px; }
+  h3 { font-size: 1.1em; margin: 16px 0 8px; }
+  h4 { font-size: 1em; margin: 12px 0 6px; }
+  .subtitle { color: #64748b; margin-bottom: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 16px; background: #fff; border-radius: 6px; overflow: hidden; }
+  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid #e2e8f0; }
+  th { background: #f1f5f9; font-weight: 600; font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.03em; }
+  table.small th, table.small td { padding: 4px 8px; font-size: 0.85em; }
+  code { background: #f1f5f9; padding: 1px 4px; border-radius: 3px; font-size: 0.9em; }
+  ul { margin: 4px 0 12px 20px; }
+  section { margin-bottom: 16px; }
+</style>
+</head>
+<body>
+  <h1>LLM Email Eval Classification Report</h1>
+  <p class="subtitle">Generated at 2026-03-17T22:28:32.767Z | 3 dataset(s)</p>
+  <section><h2>Summary Dashboard</h2><div class="grid">
+      <div class="card">
+        <h3>golden</h3>
+        <p>Duration: 1.5s</p>
+        <p>Classification F1: <strong>100.0%</strong> <span style="background:#22c55e;color:#fff;padding:2px 10px;border-radius:4px;font-weight:600;">Excellent</span></p>
+        
+      </div>
+    
+      <div class="card">
+        <h3>mock</h3>
+        <p>Duration: 1.0s</p>
+        <p>Classification F1: <strong>25.0%</strong> <span style="background:#ef4444;color:#fff;padding:2px 10px;border-radius:4px;font-weight:600;">Poor</span></p>
+        
+      </div>
+    
+      <div class="card">
+        <h3>edge</h3>
+        <p>Duration: 0.9s</p>
+        <p>Classification F1: <strong>92.3%</strong> <span style="background:#3b82f6;color:#fff;padding:2px 10px;border-radius:4px;font-weight:600;">Good</span></p>
+        
+      </div>
+    </div></section>
+    <section>
+      <h2>Classification Results — golden</h2>
+      <p>Grade: <span style="background:#22c55e;color:#fff;padding:2px 10px;border-radius:4px;font-weight:600;">Excellent</span></p>
+      <table>
+        <thead><tr><th>Metric</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>Precision</td><td>100.0%</td></tr>
+          <tr><td>Recall</td><td>100.0%</td></tr>
+          <tr><td>F1</td><td>100.0%</td></tr>
+          <tr><td>True Positives</td><td>10</td></tr>
+          <tr><td>False Positives</td><td>0</td></tr>
+          <tr><td>False Negatives</td><td>0</td></tr>
+          <tr><td>True Negatives</td><td>0</td></tr>
+          <tr><td>Total Emails</td><td>10</td></tr>
+        </tbody>
+      </table>
+      
+      
+    </section>
+  
+    <section>
+      <h2>Classification Results — mock</h2>
+      <p>Grade: <span style="background:#ef4444;color:#fff;padding:2px 10px;border-radius:4px;font-weight:600;">Poor</span></p>
+      <table>
+        <thead><tr><th>Metric</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>Precision</td><td>33.3%</td></tr>
+          <tr><td>Recall</td><td>20.0%</td></tr>
+          <tr><td>F1</td><td>25.0%</td></tr>
+          <tr><td>True Positives</td><td>1</td></tr>
+          <tr><td>False Positives</td><td>2</td></tr>
+          <tr><td>False Negatives</td><td>4</td></tr>
+          <tr><td>True Negatives</td><td>25</td></tr>
+          <tr><td>Total Emails</td><td>32</td></tr>
+        </tbody>
+      </table>
+      
+        <h4>False Positives (incorrectly flagged as receipts)</h4>
+        <ul><li><code>19b419072a0756df</code></li><li><code>19b097b2022cc3c0</code></li></ul>
+      
+      
+        <h4>False Negatives (receipts missed)</h4>
+        <ul><li><code>19be65509aa23ce8</code></li><li><code>19bd20ce7f5635d5</code></li><li><code>19b2f515907ed30a</code></li><li><code>19ae9427e28a18bb</code></li></ul>
+      
+    </section>
+  
+    <section>
+      <h2>Classification Results — edge</h2>
+      <p>Grade: <span style="background:#3b82f6;color:#fff;padding:2px 10px;border-radius:4px;font-weight:600;">Good</span></p>
+      <table>
+        <thead><tr><th>Metric</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>Precision</td><td>85.7%</td></tr>
+          <tr><td>Recall</td><td>100.0%</td></tr>
+          <tr><td>F1</td><td>92.3%</td></tr>
+          <tr><td>True Positives</td><td>6</td></tr>
+          <tr><td>False Positives</td><td>1</td></tr>
+          <tr><td>False Negatives</td><td>0</td></tr>
+          <tr><td>True Negatives</td><td>3</td></tr>
+          <tr><td>Total Emails</td><td>10</td></tr>
+        </tbody>
+      </table>
+      
+        <h4>False Positives (incorrectly flagged as receipts)</h4>
+        <ul><li><code>ec0002</code></li></ul>
+      
+      
+    </section>
+  
+</body>
+</html>
