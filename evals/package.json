@@ -1,0 +1,21 @@
+{
+  "name": "expense-tracker-evals",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "eval": "vitest run",
+    "eval:classification": "vitest run tests/classification.eval.ts",
+    "eval:extraction": "vitest run tests/extraction.eval.ts",
+    "eval:watch": "vitest",
+    "report:open": "open reports/report_latest.html 2>/dev/null || xdg-open reports/report_latest.html 2>/dev/null || echo 'Open reports/report_latest.html in your browser'",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "dotenv": "^17.2.4",
+    "pino": "^10.3.0",
+    "pino-pretty": "^13.1.3",
+    "typescript": "^5.3.0",
+    "vitest": "^3.2.1"
+  }
+}

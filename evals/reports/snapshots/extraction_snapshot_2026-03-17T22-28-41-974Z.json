@@ -1,0 +1,1451 @@
+[
+  {
+    "timestamp": "2026-03-17T22:28:33.965Z",
+    "datasetName": "golden",
+    "extraction": {
+      "perEmail": [
+        {
+          "emailId": "hp0001",
+          "from": "Bright Cafe <orders@brightcafe.com>",
+          "subject": "Your receipt from Bright Cafe",
+          "expectedExpenses": [
+            {
+              "merchant": "Bright Cafe",
+              "amount": 7.75,
+              "date": "2025-01-20",
+              "category": "Food",
+              "description": "Latte and Croissant"
+            }
+          ],
+          "actualExpenses": [
+            {
+              "emailId": "hp0001",
+              "merchant": "Bright Cafe",
+              "amount": 7.75,
+              "date": "2025-01-20",
+              "category": "Food",
+              "description": "Latte and croissant"
+            }
+          ],
+          "matches": [
+            {
+              "expectedExpense": {
+                "merchant": "Bright Cafe",
+                "amount": 7.75,
+                "date": "2025-01-20",
+                "category": "Food",
+                "description": "Latte and Croissant"
+              },
+              "actualExpense": {
+                "emailId": "hp0001",
+                "merchant": "Bright Cafe",
+                "amount": 7.75,
+                "date": "2025-01-20",
+                "category": "Food",
+                "description": "Latte and croissant"
+              },
+              "fieldScores": {
+                "amount": 1,
+                "date": 1,
+                "category": 1,
+                "merchant": 1,
+                "description": 1,
+                "composite": 0.9999999999999999
+              },
+              "matched": true
+            }
+          ],
+          "hallucinated": [],
+          "missed": [],
+          "expensePrecision": 1,
+          "expenseRecall": 1,
+          "expenseF1": 1,
+          "meanComposite": 0.9999999999999999
+        },
+        {
+          "emailId": "hp0002",
+          "from": "QuickFuel <receipts@quickfuel.ca>",
+          "subject": "Fuel purchase - QuickFuel",
+          "expectedExpenses": [
+            {
+              "merchant": "QuickFuel",
+              "amount": 27,
+              "date": "2025-01-21",
+              "category": "Transport",
+              "description": "Fuel purchase"
+            }
+          ],
+          "actualExpenses": [
+            {
+              "emailId": "hp0002",
+              "merchant": "QuickFuel",
+              "amount": 27,
+              "date": "2025-01-21",
+              "category": "Transport",
+              "description": "Fuel purchase"
+            }
+          ],
+          "matches": [
+            {
+              "expectedExpense": {
+                "merchant": "QuickFuel",
+                "amount": 27,
+                "date": "2025-01-21",
+                "category": "Transport",
+                "description": "Fuel purchase"
+              },
+              "actualExpense": {
+                "emailId": "hp0002",
+                "merchant": "QuickFuel",
+                "amount": 27,
+                "date": "2025-01-21",
+                "category": "Transport",
+                "description": "Fuel purchase"
+              },
+              "fieldScores": {
+                "amount": 1,
+                "date": 1,
+                "category": 1,
+                "merchant": 1,
+                "description": 1,
+                "composite": 0.9999999999999999
+              },
+              "matched": true
+            }
+          ],
+          "hallucinated": [],
+          "missed": [],
+          "expensePrecision": 1,
+          "expenseRecall": 1,
+          "expenseF1": 1,
+          "meanComposite": 0.9999999999999999
+        },
+        {
+          "emailId": "hp0003",
+          "from": "BookWorld <orders@bookworld.ca>",
+          "subject": "Your order is confirmed",
+          "expectedExpenses": [
+            {
+              "merchant": "BookWorld",
+              "amount": 34.99,
+              "date": "2025-01-22",
+              "category": "Shopping",
+              "description": "Book purchase: The Pragmatic Developer"
+            }
+          ],
+          "actualExpenses": [
+            {
+              "emailId": "hp0003",
+              "merchant": "BookWorld",
+              "amount": 34.99,
+              "date": "2025-01-22",
+              "category": "Shopping",
+              "description": "Book purchase"
+            }
+          ],
+          "matches": [
+            {
+              "expectedExpense": {
+                "merchant": "BookWorld",
+                "amount": 34.99,
+                "date": "2025-01-22",
+                "category": "Shopping",
+                "description": "Book purchase: The Pragmatic Developer"
+              },
+              "actualExpense": {
+                "emailId": "hp0003",
+                "merchant": "BookWorld",
+                "amount": 34.99,
+                "date": "2025-01-22",
+                "category": "Shopping",
+                "description": "Book purchase"
+              },
+              "fieldScores": {
+                "amount": 1,
+                "date": 1,
+                "category": 1,
+                "merchant": 1,
+                "description": 0.3421052631578947,
+                "composite": 0.9342105263157894
+              },
+              "matched": true
+            }
+          ],
+          "hallucinated": [],
+          "missed": [],
+          "expensePrecision": 1,
+          "expenseRecall": 1,
+          "expenseF1": 1,
+          "meanComposite": 0.9342105263157894
+        },
+        {
+          "emailId": "hp0004",
+          "from": "GrocerMax <noreply@grocermax.com>",
+          "subject": "Grocery receipt",
+          "expectedExpenses": [
+            {
+              "merchant": "GrocerMax",
+              "amount": 7.25,
+              "date": "2025-01-23",
+              "category": "Food",
+              "description": "Groceries: apples and milk"
+            }
+          ],
+          "actualExpenses": [
+            {
+              "emailId": "hp0004",
+              "merchant": "GrocerMax",
+              "amount": 7.25,
+              "date": "2025-01-23",
+              "category": "Food",
+              "description": "Grocery purchase"
+            }
+          ],
+          "matches": [
+            {
+              "expectedExpense": {
+                "merchant": "GrocerMax",
+                "amount": 7.25,
+                "date": "2025-01-23",
+                "category": "Food",
+                "description": "Groceries: apples and milk"
+              },
+              "actualExpense": {
+                "emailId": "hp0004",
+                "merchant": "GrocerMax",
+                "amount": 7.25,
+                "date": "2025-01-23",
+                "category": "Food",
+                "description": "Grocery purchase"
+              },
+              "fieldScores": {
+                "amount": 1,
+                "date": 1,
+                "category": 1,
+                "merchant": 1,
+                "description": 0.34615384615384615,
+                "composite": 0.9346153846153845
+              },
+              "matched": true
+            }
+          ],
+          "hallucinated": [],
+          "missed": [],
+          "expensePrecision": 1,
+          "expenseRecall": 1,
+          "expenseF1": 1,
+          "meanComposite": 0.9346153846153845
+        },
+        {
+          "emailId": "hp0005",
+          "from": "AirLine Co <tickets@airlineco.com>",
+          "subject": "Your e-ticket - AirLine Co",
+          "expectedExpenses": [
+            {
+              "merchant": "AirLine Co",
+              "amount": 229,
+              "date": "2025-01-24",
+              "category": "Transport",
+              "description": "Flight AC123"
+            }
+          ],
+          "actualExpenses": [
+            {
+              "emailId": "hp0005",
+              "merchant": "AirLine Co",
+              "amount": 229,
+              "date": "2025-01-24",
+              "category": "Transport",
+              "description": "Airline ticket"
+            }
+          ],
+          "matches": [
+            {
+              "expectedExpense": {
+                "merchant": "AirLine Co",
+                "amount": 229,
+                "date": "2025-01-24",
+                "category": "Transport",
+                "description": "Flight AC123"
+              },
+              "actualExpense": {
+                "emailId": "hp0005",
+                "merchant": "AirLine Co",
+                "amount": 229,
+                "date": "2025-01-24",
+                "category": "Transport",
+                "description": "Airline ticket"
+              },
+              "fieldScores": {
+                "amount": 1,
+                "date": 1,
+                "category": 1,
+                "merchant": 1,
+                "description": 0.2142857142857143,
+                "composite": 0.9214285714285714
+              },
+              "matched": true
+            }
+          ],
+          "hallucinated": [],
+          "missed": [],
+          "expensePrecision": 1,
+          "expenseRecall": 1,
+          "expenseF1": 1,
+          "meanComposite": 0.9214285714285714
+        },
+        {
+          "emailId": "hp0006",
+          "from": "FlowerShop <orders@flowershop.ca>",
+          "subject": "Order confirmation - FlowerShop",
+          "expectedExpenses": [
+            {
+              "merchant": "FlowerShop",
+              "amount": 64.99,
+              "date": "2025-01-25",
+              "category": "Shopping",
+              "description": "Bouquet order"
+            }
+          ],
+          "actualExpenses": [
+            {
+              "emailId": "hp0006",
+              "merchant": "FlowerShop",
+              "amount": 64.99,
+              "date": "2025-01-25",
+              "category": "Shopping",
+              "description": "Flower bouquet"
+            }
+          ],
+          "matches": [
+            {
+              "expectedExpense": {
+                "merchant": "FlowerShop",
+                "amount": 64.99,
+                "date": "2025-01-25",
+                "category": "Shopping",
+                "description": "Bouquet order"
+              },
+              "actualExpense": {
+                "emailId": "hp0006",
+                "merchant": "FlowerShop",
+                "amount": 64.99,
+                "date": "2025-01-25",
+                "category": "Shopping",
+                "description": "Flower bouquet"
+              },
+              "fieldScores": {
+                "amount": 1,
+                "date": 1,
+                "category": 1,
+                "merchant": 1,
+                "description": 0.2142857142857143,
+                "composite": 0.9214285714285714
+              },
+              "matched": true
+            }
+          ],
+          "hallucinated": [],
+          "missed": [],
+          "expensePrecision": 1,
+          "expenseRecall": 1,
+          "expenseF1": 1,
+          "meanComposite": 0.9214285714285714
+        },
+        {
+          "emailId": "hp0007",
+          "from": "UtilityCo <billing@utilityco.com>",
+          "subject": "Your monthly bill - UtilityCo",
+          "expectedExpenses": [
+            {
+              "merchant": "UtilityCo",
+              "amount": 72.15,
+              "date": "2025-01-26",
+              "category": "Bills",
+              "description": "Electricity bill"
+            }
+          ],
+          "actualExpenses": [
+            {
+              "emailId": "hp0007",
+              "merchant": "UtilityCo",
+              "amount": 72.15,
+              "date": "2025-01-26",
+              "category": "Bills",
+              "description": "Electricity bill"
+            }
+          ],
+          "matches": [
+            {
+              "expectedExpense": {
+                "merchant": "UtilityCo",
+                "amount": 72.15,
+                "date": "2025-01-26",
+                "category": "Bills",
+                "description": "Electricity bill"
+              },
+              "actualExpense": {
+                "emailId": "hp0007",
+                "merchant": "UtilityCo",
+                "amount": 72.15,
+                "date": "2025-01-26",
+                "category": "Bills",
+                "description": "Electricity bill"
+              },
+              "fieldScores": {
+                "amount": 1,
+                "date": 1,
+                "category": 1,
+                "merchant": 1,
+                "description": 1,
+                "composite": 0.9999999999999999
+              },
+              "matched": true
+            }
+          ],
+          "hallucinated": [],
+          "missed": [],
+          "expensePrecision": 1,
+          "expenseRecall": 1,
+          "expenseF1": 1,
+          "meanComposite": 0.9999999999999999
+        },
+        {
+          "emailId": "hp0008",
+          "from": "CinemaPlus <tickets@cinemaplus.com>",
+          "subject": "Ticket confirmation - CinemaPlus",
+          "expectedExpenses": [
+            {
+              "merchant": "CinemaPlus",
+              "amount": 30.5,
+              "date": "2025-01-27",
+              "category": "Entertainment",
+              "description": "2x tickets + popcorn"
+            }
+          ],
+          "actualExpenses": [
+            {
+              "emailId": "hp0008",
+              "merchant": "CinemaPlus",
+              "amount": 30.5,
+              "date": "2025-01-27",
+              "category": "Entertainment",
+              "description": "Movie tickets and popcorn"
+            }
+          ],
+          "matches": [
+            {
+              "expectedExpense": {
+                "merchant": "CinemaPlus",
+                "amount": 30.5,
+                "date": "2025-01-27",
+                "category": "Entertainment",
+                "description": "2x tickets + popcorn"
+              },
+              "actualExpense": {
+                "emailId": "hp0008",
+                "merchant": "CinemaPlus",
+                "amount": 30.5,
+                "date": "2025-01-27",
+                "category": "Entertainment",
+                "description": "Movie tickets and popcorn"
+              },
+              "fieldScores": {
+                "amount": 1,
+                "date": 1,
+                "category": 1,
+                "merchant": 1,
+                "description": 0.6799999999999999,
+                "composite": 0.9679999999999999
+              },
+              "matched": true
+            }
+          ],
+          "hallucinated": [],
+          "missed": [],
+          "expensePrecision": 1,
+          "expenseRecall": 1,
+          "expenseF1": 1,
+          "meanComposite": 0.9679999999999999
+        },
+        {
+          "emailId": "hp0009",
+          "from": "StationeryStore <sales@stationerystore.ca>",
+          "subject": "Invoice - StationeryStore",
+          "expectedExpenses": [
+            {
+              "merchant": "StationeryStore",
+              "amount": 24.85,
+              "date": "2025-01-28",
+              "category": "Shopping",
+              "description": "Notebooks and pen set"
+            }
+          ],
+          "actualExpenses": [
+            {
+              "emailId": "hp0009",
+              "merchant": "StationeryStore",
+              "amount": 24.85,
+              "date": "2025-01-28",
+              "category": "Shopping",
+              "description": "Stationery supplies"
+            }
+          ],
+          "matches": [
+            {
+              "expectedExpense": {
+                "merchant": "StationeryStore",
+                "amount": 24.85,
+                "date": "2025-01-28",
+                "category": "Shopping",
+                "description": "Notebooks and pen set"
+              },
+              "actualExpense": {
+                "emailId": "hp0009",
+                "merchant": "StationeryStore",
+                "amount": 24.85,
+                "date": "2025-01-28",
+                "category": "Shopping",
+                "description": "Stationery supplies"
+              },
+              "fieldScores": {
+                "amount": 1,
+                "date": 1,
+                "category": 1,
+                "merchant": 1,
+                "description": 0.19047619047619047,
+                "composite": 0.919047619047619
+              },
+              "matched": true
+            }
+          ],
+          "hallucinated": [],
+          "missed": [],
+          "expensePrecision": 1,
+          "expenseRecall": 1,
+          "expenseF1": 1,
+          "meanComposite": 0.919047619047619
+        },
+        {
+          "emailId": "hp0010",
+          "from": "RideShare <receipts@rideshare.com>",
+          "subject": "Your receipt from RideShare",
+          "expectedExpenses": [
+            {
+              "merchant": "RideShare",
+              "amount": 14,
+              "date": "2025-01-29",
+              "category": "Transport",
+              "description": "Ride fare + tip"
+            }
+          ],
+          "actualExpenses": [
+            {
+              "emailId": "hp0010",
+              "merchant": "RideShare",
+              "amount": 14,
+              "date": "2025-01-29",
+              "category": "Transport",
+              "description": "Ride fare and tip"
+            }
+          ],
+          "matches": [
+            {
+              "expectedExpense": {
+                "merchant": "RideShare",
+                "amount": 14,
+                "date": "2025-01-29",
+                "category": "Transport",
+                "description": "Ride fare + tip"
+              },
+              "actualExpense": {
+                "emailId": "hp0010",
+                "merchant": "RideShare",
+                "amount": 14,
+                "date": "2025-01-29",
+                "category": "Transport",
+                "description": "Ride fare and tip"
+              },
+              "fieldScores": {
+                "amount": 1,
+                "date": 1,
+                "category": 1,
+                "merchant": 1,
+                "description": 0.8235294117647058,
+                "composite": 0.9823529411764705
+              },
+              "matched": true
+            }
+          ],
+          "hallucinated": [],
+          "missed": [],
+          "expensePrecision": 1,
+          "expenseRecall": 1,
+          "expenseF1": 1,
+          "meanComposite": 0.9823529411764705
+        }
+      ],
+      "expensePrecision": 1,
+      "expenseRecall": 1,
+      "expenseF1": 1,
+      "meanComposite": 0.9581083614012407,
+      "fieldAccuracy": {
+        "amount": 1,
+        "date": 1,
+        "category": 1,
+        "merchant": 1,
+        "description": 0.5810836140124065
+      },
+      "totalExpected": 10,
+      "totalExtracted": 10,
+      "totalMatched": 10,
+      "totalHallucinated": 0,
+      "totalMissed": 0
+    },
+    "llmCalls": [
+      {
+        "functionName": "extractExpensesFromEmails",
+        "responseTimeMs": 4618.833493001759
+      }
+    ],
+    "durationMs": 4618.833493001759
+  },
+  {
+    "timestamp": "2026-03-17T22:28:37.900Z",
+    "datasetName": "mock",
+    "extraction": {
+      "perEmail": [
+        {
+          "emailId": "19c0276a5d30f977",
+          "from": "bookings.toronto@reptilia.org",
+          "subject": "Payment Confirmation",
+          "expectedExpenses": [
+            {
+              "merchant": "Reptilia Toronto",
+              "amount": 458,
+              "date": "2026-01-28",
+              "category": "Entertainment",
+              "description": "Reptilia Toronto Booking SO# 9352"
+            }
+          ],
+          "actualExpenses": [
+            {
+              "emailId": "19c0276a5d30f977",
+              "merchant": "Reptilia",
+              "amount": 458,
+              "date": "2026-01-28",
+              "category": "Entertainment",
+              "description": "Payment Confirmation"
+            }
+          ],
+          "matches": [
+            {
+              "expectedExpense": {
+                "merchant": "Reptilia Toronto",
+                "amount": 458,
+                "date": "2026-01-28",
+                "category": "Entertainment",
+                "description": "Reptilia Toronto Booking SO# 9352"
+              },
+              "actualExpense": {
+                "emailId": "19c0276a5d30f977",
+                "merchant": "Reptilia",
+                "amount": 458,
+                "date": "2026-01-28",
+                "category": "Entertainment",
+                "description": "Payment Confirmation"
+              },
+              "fieldScores": {
+                "amount": 1,
+                "date": 1,
+                "category": 1,
+                "merchant": 0.5,
+                "description": 0.21212121212121215,
+                "composite": 0.8212121212121212
+              },
+              "matched": true
+            }
+          ],
+          "hallucinated": [],
+          "missed": [],
+          "expensePrecision": 1,
+          "expenseRecall": 1,
+          "expenseF1": 1,
+          "meanComposite": 0.8212121212121212
+        },
+        {
+          "emailId": "19be65509aa23ce8",
+          "from": "\"Amazon.ca\" <auto-confirm@amazon.ca>",
+          "subject": "Ordered: \"Medline Standard Aluminum...\"",
+          "expectedExpenses": [
+            {
+              "merchant": "Amazon.ca",
+              "amount": 33.38,
+              "date": "2026-01-22",
+              "category": "Shopping",
+              "description": "Medline standard aluminum crutches"
+            }
+          ],
+          "actualExpenses": [
+            {
+              "emailId": "19be65509aa23ce8",
+              "merchant": "Amazon.ca",
+              "amount": 33.38,
+              "date": "2026-01-22",
+              "category": "Shopping",
+              "description": "Medline Standard Aluminum Crutches"
+            }
+          ],
+          "matches": [
+            {
+              "expectedExpense": {
+                "merchant": "Amazon.ca",
+                "amount": 33.38,
+                "date": "2026-01-22",
+                "category": "Shopping",
+                "description": "Medline standard aluminum crutches"
+              },
+              "actualExpense": {
+                "emailId": "19be65509aa23ce8",
+                "merchant": "Amazon.ca",
+                "amount": 33.38,
+                "date": "2026-01-22",
+                "category": "Shopping",
+                "description": "Medline Standard Aluminum Crutches"
+              },
+              "fieldScores": {
+                "amount": 1,
+                "date": 1,
+                "category": 1,
+                "merchant": 1,
+                "description": 1,
+                "composite": 0.9999999999999999
+              },
+              "matched": true
+            }
+          ],
+          "hallucinated": [],
+          "missed": [],
+          "expensePrecision": 1,
+          "expenseRecall": 1,
+          "expenseF1": 1,
+          "meanComposite": 0.9999999999999999
+        },
+        {
+          "emailId": "19bd20ce7f5635d5",
+          "from": "\"Amazon.ca\" <auto-confirm@amazon.ca>",
+          "subject": "Ordered: \"Hefty Basics Freezer...\"",
+          "expectedExpenses": [
+            {
+              "merchant": "Amazon.ca",
+              "amount": 13.55,
+              "date": "2026-01-18",
+              "category": "Shopping",
+              "description": "Hefty basics freezer bags"
+            }
+          ],
+          "actualExpenses": [
+            {
+              "emailId": "19bd20ce7f5635d5",
+              "merchant": "Amazon.ca",
+              "amount": 13.55,
+              "date": "2026-01-18",
+              "category": "Shopping",
+              "description": "Hefty Basics Freezer Bags"
+            }
+          ],
+          "matches": [
+            {
+              "expectedExpense": {
+                "merchant": "Amazon.ca",
+                "amount": 13.55,
+                "date": "2026-01-18",
+                "category": "Shopping",
+                "description": "Hefty basics freezer bags"
+              },
+              "actualExpense": {
+                "emailId": "19bd20ce7f5635d5",
+                "merchant": "Amazon.ca",
+                "amount": 13.55,
+                "date": "2026-01-18",
+                "category": "Shopping",
+                "description": "Hefty Basics Freezer Bags"
+              },
+              "fieldScores": {
+                "amount": 1,
+                "date": 1,
+                "category": 1,
+                "merchant": 1,
+                "description": 1,
+                "composite": 0.9999999999999999
+              },
+              "matched": true
+            }
+          ],
+          "hallucinated": [],
+          "missed": [],
+          "expensePrecision": 1,
+          "expenseRecall": 1,
+          "expenseF1": 1,
+          "meanComposite": 0.9999999999999999
+        },
+        {
+          "emailId": "19b2f515907ed30a",
+          "from": "Making Dream <info@makingdream.ca>",
+          "subject": "Your Making Dream order has been received!",
+          "expectedExpenses": [
+            {
+              "merchant": "Making Dream",
+              "amount": 305.08,
+              "date": "2025-12-17",
+              "category": "Shopping",
+              "description": "50 Premium Mixed Color Roses Bouquet"
+            }
+          ],
+          "actualExpenses": [
+            {
+              "emailId": "19b2f515907ed30a",
+              "merchant": "Making Dream",
+              "amount": 305.08,
+              "date": "2025-12-17",
+              "category": "Shopping",
+              "description": "50 Premium Mixed Color Roses Bouquet"
+            }
+          ],
+          "matches": [
+            {
+              "expectedExpense": {
+                "merchant": "Making Dream",
+                "amount": 305.08,
+                "date": "2025-12-17",
+                "category": "Shopping",
+                "description": "50 Premium Mixed Color Roses Bouquet"
+              },
+              "actualExpense": {
+                "emailId": "19b2f515907ed30a",
+                "merchant": "Making Dream",
+                "amount": 305.08,
+                "date": "2025-12-17",
+                "category": "Shopping",
+                "description": "50 Premium Mixed Color Roses Bouquet"
+              },
+              "fieldScores": {
+                "amount": 1,
+                "date": 1,
+                "category": 1,
+                "merchant": 1,
+                "description": 1,
+                "composite": 0.9999999999999999
+              },
+              "matched": true
+            }
+          ],
+          "hallucinated": [],
+          "missed": [],
+          "expensePrecision": 1,
+          "expenseRecall": 1,
+          "expenseF1": 1,
+          "meanComposite": 0.9999999999999999
+        },
+        {
+          "emailId": "19ae9427e28a18bb",
+          "from": "\"Amazon.ca\" <auto-confirm@amazon.ca>",
+          "subject": "Ordered: \"Pampers Baby Wipes...\" and 1 more item",
+          "expectedExpenses": [
+            {
+              "merchant": "Amazon.ca",
+              "amount": 14.97,
+              "date": "2025-12-04",
+              "category": "Shopping",
+              "description": "Scotch Shipping and Packaging Tape"
+            },
+            {
+              "merchant": "Amazon.ca",
+              "amount": 23.97,
+              "date": "2025-12-04",
+              "category": "Shopping",
+              "description": "Pampers Baby Wipes Sensitive Perf"
+            },
+            {
+              "merchant": "Amazon.ca",
+              "amount": 5.07,
+              "date": "2025-12-04",
+              "category": "Shopping",
+              "description": "Taxes & fees"
+            }
+          ],
+          "actualExpenses": [
+            {
+              "emailId": "19ae9427e28a18bb",
+              "merchant": "Amazon.ca",
+              "amount": 14.97,
+              "date": "2025-12-04",
+              "category": "Shopping",
+              "description": "Scotch Shipping and Packaging Tape"
+            },
+            {
+              "emailId": "19ae9427e28a18bb",
+              "merchant": "Amazon.ca",
+              "amount": 23.97,
+              "date": "2025-12-04",
+              "category": "Shopping",
+              "description": "Pampers Baby Wipes Sensitive Perf..."
+            }
+          ],
+          "matches": [
+            {
+              "expectedExpense": {
+                "merchant": "Amazon.ca",
+                "amount": 14.97,
+                "date": "2025-12-04",
+                "category": "Shopping",
+                "description": "Scotch Shipping and Packaging Tape"
+              },
+              "actualExpense": {
+                "emailId": "19ae9427e28a18bb",
+                "merchant": "Amazon.ca",
+                "amount": 14.97,
+                "date": "2025-12-04",
+                "category": "Shopping",
+                "description": "Scotch Shipping and Packaging Tape"
+              },
+              "fieldScores": {
+                "amount": 1,
+                "date": 1,
+                "category": 1,
+                "merchant": 1,
+                "description": 1,
+                "composite": 0.9999999999999999
+              },
+              "matched": true
+            },
+            {
+              "expectedExpense": {
+                "merchant": "Amazon.ca",
+                "amount": 23.97,
+                "date": "2025-12-04",
+                "category": "Shopping",
+                "description": "Pampers Baby Wipes Sensitive Perf"
+              },
+              "actualExpense": {
+                "emailId": "19ae9427e28a18bb",
+                "merchant": "Amazon.ca",
+                "amount": 23.97,
+                "date": "2025-12-04",
+                "category": "Shopping",
+                "description": "Pampers Baby Wipes Sensitive Perf..."
+              },
+              "fieldScores": {
+                "amount": 1,
+                "date": 1,
+                "category": 1,
+                "merchant": 1,
+                "description": 0.9166666666666666,
+                "composite": 0.9916666666666666
+              },
+              "matched": true
+            }
+          ],
+          "hallucinated": [],
+          "missed": [
+            {
+              "merchant": "Amazon.ca",
+              "amount": 5.07,
+              "date": "2025-12-04",
+              "category": "Shopping",
+              "description": "Taxes & fees"
+            }
+          ],
+          "expensePrecision": 1,
+          "expenseRecall": 0.6666666666666666,
+          "expenseF1": 0.8,
+          "meanComposite": 0.9958333333333332
+        }
+      ],
+      "expensePrecision": 1,
+      "expenseRecall": 0.8571428571428571,
+      "expenseF1": 0.923076923076923,
+      "meanComposite": 0.9688131313131311,
+      "fieldAccuracy": {
+        "amount": 1,
+        "date": 1,
+        "category": 1,
+        "merchant": 0.9166666666666666,
+        "description": 0.8547979797979798
+      },
+      "totalExpected": 7,
+      "totalExtracted": 6,
+      "totalMatched": 6,
+      "totalHallucinated": 0,
+      "totalMissed": 1
+    },
+    "llmCalls": [
+      {
+        "functionName": "extractExpensesFromEmails",
+        "responseTimeMs": 3921.0014880001545
+      }
+    ],
+    "durationMs": 3921.0014880001545
+  },
+  {
+    "timestamp": "2026-03-17T22:28:41.965Z",
+    "datasetName": "edge",
+    "extraction": {
+      "perEmail": [
+        {
+          "emailId": "ec0001",
+          "from": "EuroShop <orders@euroshop.eu>",
+          "subject": "Order confirmation - EuroShop",
+          "expectedExpenses": [
+            {
+              "merchant": "EuroShop",
+              "amount": 54.99,
+              "date": "2025-02-13",
+              "category": "Shopping",
+              "description": "Imported Coffee (order ES-900)"
+            }
+          ],
+          "actualExpenses": [
+            {
+              "emailId": "ec0001",
+              "merchant": "EuroShop",
+              "amount": 54.99,
+              "date": "2025-02-13",
+              "category": "Shopping",
+              "description": "Order #ES-900: Imported Coffee and Shipping"
+            }
+          ],
+          "matches": [
+            {
+              "expectedExpense": {
+                "merchant": "EuroShop",
+                "amount": 54.99,
+                "date": "2025-02-13",
+                "category": "Shopping",
+                "description": "Imported Coffee (order ES-900)"
+              },
+              "actualExpense": {
+                "emailId": "ec0001",
+                "merchant": "EuroShop",
+                "amount": 54.99,
+                "date": "2025-02-13",
+                "category": "Shopping",
+                "description": "Order #ES-900: Imported Coffee and Shipping"
+              },
+              "fieldScores": {
+                "amount": 1,
+                "date": 1,
+                "category": 1,
+                "merchant": 1,
+                "description": 0.34883720930232553,
+                "composite": 0.9348837209302324
+              },
+              "matched": true
+            }
+          ],
+          "hallucinated": [],
+          "missed": [],
+          "expensePrecision": 1,
+          "expenseRecall": 1,
+          "expenseF1": 1,
+          "meanComposite": 0.9348837209302324
+        },
+        {
+          "emailId": "ec0003",
+          "from": "Amaz0n <auto-confirm@amaz0n.ca>",
+          "subject": "Order shipped - Amaz0n",
+          "expectedExpenses": [
+            {
+              "merchant": "Amazon",
+              "amount": 19.99,
+              "date": "2025-02-17",
+              "category": "Shopping",
+              "description": "Wireless Mouse (typo in merchant name)"
+            }
+          ],
+          "actualExpenses": [
+            {
+              "emailId": "ec0003",
+              "merchant": "Amaz0n",
+              "amount": 19.99,
+              "date": "2025-02-17",
+              "category": "Shopping",
+              "description": "Order #AZ-12: Wireless Mouse"
+            }
+          ],
+          "matches": [
+            {
+              "expectedExpense": {
+                "merchant": "Amazon",
+                "amount": 19.99,
+                "date": "2025-02-17",
+                "category": "Shopping",
+                "description": "Wireless Mouse (typo in merchant name)"
+              },
+              "actualExpense": {
+                "emailId": "ec0003",
+                "merchant": "Amaz0n",
+                "amount": 19.99,
+                "date": "2025-02-17",
+                "category": "Shopping",
+                "description": "Order #AZ-12: Wireless Mouse"
+              },
+              "fieldScores": {
+                "amount": 1,
+                "date": 1,
+                "category": 1,
+                "merchant": 0.8333333333333334,
+                "description": 0.1578947368421053,
+                "composite": 0.8824561403508773
+              },
+              "matched": true
+            }
+          ],
+          "hallucinated": [],
+          "missed": [],
+          "expensePrecision": 1,
+          "expenseRecall": 1,
+          "expenseF1": 1,
+          "meanComposite": 0.8824561403508773
+        },
+        {
+          "emailId": "ec0005",
+          "from": "LocalStore <sales@localstore.ca>",
+          "subject": "Receipt - LocalStore",
+          "expectedExpenses": [
+            {
+              "merchant": "LocalStore",
+              "amount": 24.5,
+              "date": "2025-03-05",
+              "category": "Shopping",
+              "description": "Garden Hose (non-standard date format in body)"
+            }
+          ],
+          "actualExpenses": [
+            {
+              "emailId": "ec0005",
+              "merchant": "LocalStore",
+              "amount": 24.5,
+              "date": "2025-03-05",
+              "category": "Shopping",
+              "description": "Garden Hose"
+            }
+          ],
+          "matches": [
+            {
+              "expectedExpense": {
+                "merchant": "LocalStore",
+                "amount": 24.5,
+                "date": "2025-03-05",
+                "category": "Shopping",
+                "description": "Garden Hose (non-standard date format in body)"
+              },
+              "actualExpense": {
+                "emailId": "ec0005",
+                "merchant": "LocalStore",
+                "amount": 24.5,
+                "date": "2025-03-05",
+                "category": "Shopping",
+                "description": "Garden Hose"
+              },
+              "fieldScores": {
+                "amount": 1,
+                "date": 1,
+                "category": 1,
+                "merchant": 1,
+                "description": 0.23913043478260865,
+                "composite": 0.9239130434782608
+              },
+              "matched": true
+            }
+          ],
+          "hallucinated": [],
+          "missed": [],
+          "expensePrecision": 1,
+          "expenseRecall": 1,
+          "expenseF1": 1,
+          "meanComposite": 0.9239130434782608
+        },
+        {
+          "emailId": "ec0008",
+          "from": "MegaMart <orders@megamart.com>",
+          "subject": "Your order details - MegaMart",
+          "expectedExpenses": [
+            {
+              "merchant": "MegaMart",
+              "amount": 79.99,
+              "date": "2025-02-22",
+              "category": "Shopping",
+              "description": "Coffee Maker (from order MM-78)"
+            },
+            {
+              "merchant": "MegaMart",
+              "amount": 29.99,
+              "date": "2025-02-22",
+              "category": "Shopping",
+              "description": "Kettle (from order MM-78)"
+            },
+            {
+              "merchant": "MegaMart",
+              "amount": 13.5,
+              "date": "2025-02-22",
+              "category": "Shopping",
+              "description": "Tax & fees"
+            }
+          ],
+          "actualExpenses": [
+            {
+              "emailId": "ec0008",
+              "merchant": "MegaMart",
+              "amount": 79.99,
+              "date": "2025-02-22",
+              "category": "Shopping",
+              "description": "Order #MM-78: Coffee Maker"
+            },
+            {
+              "emailId": "ec0008",
+              "merchant": "MegaMart",
+              "amount": 29.99,
+              "date": "2025-02-22",
+              "category": "Shopping",
+              "description": "Order #MM-78: Kettle"
+            },
+            {
+              "emailId": "ec0008",
+              "merchant": "MegaMart",
+              "amount": 13.5,
+              "date": "2025-02-22",
+              "category": "Other",
+              "description": "Order #MM-78: Tax"
+            }
+          ],
+          "matches": [
+            {
+              "expectedExpense": {
+                "merchant": "MegaMart",
+                "amount": 79.99,
+                "date": "2025-02-22",
+                "category": "Shopping",
+                "description": "Coffee Maker (from order MM-78)"
+              },
+              "actualExpense": {
+                "emailId": "ec0008",
+                "merchant": "MegaMart",
+                "amount": 79.99,
+                "date": "2025-02-22",
+                "category": "Shopping",
+                "description": "Order #MM-78: Coffee Maker"
+              },
+              "fieldScores": {
+                "amount": 1,
+                "date": 1,
+                "category": 1,
+                "merchant": 1,
+                "description": 0.22580645161290325,
+                "composite": 0.9225806451612902
+              },
+              "matched": true
+            },
+            {
+              "expectedExpense": {
+                "merchant": "MegaMart",
+                "amount": 29.99,
+                "date": "2025-02-22",
+                "category": "Shopping",
+                "description": "Kettle (from order MM-78)"
+              },
+              "actualExpense": {
+                "emailId": "ec0008",
+                "merchant": "MegaMart",
+                "amount": 29.99,
+                "date": "2025-02-22",
+                "category": "Shopping",
+                "description": "Order #MM-78: Kettle"
+              },
+              "fieldScores": {
+                "amount": 1,
+                "date": 1,
+                "category": 1,
+                "merchant": 1,
+                "description": 0.12,
+                "composite": 0.9119999999999999
+              },
+              "matched": true
+            },
+            {
+              "expectedExpense": {
+                "merchant": "MegaMart",
+                "amount": 13.5,
+                "date": "2025-02-22",
+                "category": "Shopping",
+                "description": "Tax & fees"
+              },
+              "actualExpense": {
+                "emailId": "ec0008",
+                "merchant": "MegaMart",
+                "amount": 13.5,
+                "date": "2025-02-22",
+                "category": "Other",
+                "description": "Order #MM-78: Tax"
+              },
+              "fieldScores": {
+                "amount": 1,
+                "date": 1,
+                "category": 0,
+                "merchant": 1,
+                "description": 0.05882352941176472,
+                "composite": 0.7058823529411764
+              },
+              "matched": true
+            }
+          ],
+          "hallucinated": [],
+          "missed": [],
+          "expensePrecision": 1,
+          "expenseRecall": 1,
+          "expenseF1": 1,
+          "meanComposite": 0.8468209993674888
+        },
+        {
+          "emailId": "ec0009",
+          "from": "WeirdDate <billing@weirddates.com>",
+          "subject": "Billing notice",
+          "expectedExpenses": [
+            {
+              "merchant": "WeirdDate",
+              "amount": 45,
+              "date": "2025-01-31",
+              "category": "Bills",
+              "description": "Storage rental (date in DD/MM/YYYY)"
+            }
+          ],
+          "actualExpenses": [
+            {
+              "emailId": "ec0009",
+              "merchant": "WeirdDate",
+              "amount": 45,
+              "date": "2025-01-31",
+              "category": "Bills",
+              "description": "Storage Rental"
+            }
+          ],
+          "matches": [
+            {
+              "expectedExpense": {
+                "merchant": "WeirdDate",
+                "amount": 45,
+                "date": "2025-01-31",
+                "category": "Bills",
+                "description": "Storage rental (date in DD/MM/YYYY)"
+              },
+              "actualExpense": {
+                "emailId": "ec0009",
+                "merchant": "WeirdDate",
+                "amount": 45,
+                "date": "2025-01-31",
+                "category": "Bills",
+                "description": "Storage Rental"
+              },
+              "fieldScores": {
+                "amount": 1,
+                "date": 1,
+                "category": 1,
+                "merchant": 1,
+                "description": 0.4,
+                "composite": 0.94
+              },
+              "matched": true
+            }
+          ],
+          "hallucinated": [],
+          "missed": [],
+          "expensePrecision": 1,
+          "expenseRecall": 1,
+          "expenseF1": 1,
+          "meanComposite": 0.94
+        },
+        {
+          "emailId": "ec0010",
+          "from": "CoffeeStand <receipt@coffeestand.com>",
+          "subject": "Receipt from CoffeeStand",
+          "expectedExpenses": [
+            {
+              "merchant": "CoffeeStand",
+              "amount": 6.25,
+              "date": "2025-02-24",
+              "category": "Food",
+              "description": "Receipt (mentioned twice in body)"
+            }
+          ],
+          "actualExpenses": [
+            {
+              "emailId": "ec0010",
+              "merchant": "CoffeeStand",
+              "amount": 6.25,
+              "date": "2025-02-24",
+              "category": "Food",
+              "description": "Order: CS-2025-22"
+            }
+          ],
+          "matches": [
+            {
+              "expectedExpense": {
+                "merchant": "CoffeeStand",
+                "amount": 6.25,
+                "date": "2025-02-24",
+                "category": "Food",
+                "description": "Receipt (mentioned twice in body)"
+              },
+              "actualExpense": {
+                "emailId": "ec0010",
+                "merchant": "CoffeeStand",
+                "amount": 6.25,
+                "date": "2025-02-24",
+                "category": "Food",
+                "description": "Order: CS-2025-22"
+              },
+              "fieldScores": {
+                "amount": 1,
+                "date": 1,
+                "category": 1,
+                "merchant": 1,
+                "description": 0.09090909090909094,
+                "composite": 0.909090909090909
+              },
+              "matched": true
+            }
+          ],
+          "hallucinated": [],
+          "missed": [],
+          "expensePrecision": 1,
+          "expenseRecall": 1,
+          "expenseF1": 1,
+          "meanComposite": 0.909090909090909
+        }
+      ],
+      "expensePrecision": 1,
+      "expenseRecall": 1,
+      "expenseF1": 1,
+      "meanComposite": 0.8913508514940932,
+      "fieldAccuracy": {
+        "amount": 1,
+        "date": 1,
+        "category": 0.875,
+        "merchant": 0.9791666666666667,
+        "description": 0.2051751816075998
+      },
+      "totalExpected": 8,
+      "totalExtracted": 8,
+      "totalMatched": 8,
+      "totalHallucinated": 0,
+      "totalMissed": 0
+    },
+    "llmCalls": [
+      {
+        "functionName": "extractExpensesFromEmails",
+        "responseTimeMs": 4059.6542429998517
+      }
+    ],
+    "durationMs": 4059.6542429998517
+  }
+]

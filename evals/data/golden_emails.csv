@@ -1,0 +1,12 @@
+
+id,from,to,subject,date,body,threadId
+hp0001,"Bright Cafe <orders@brightcafe.com>",jane313@gmail.com,Your receipt from Bright Cafe,"Mon, 20 Jan 2025 10:12:00 -0500","Bright Cafe\nOrder #: 1001\n1x Latte - $4.50\n1x Croissant - $3.25\nTotal: CAD 7.75\nThank you for your purchase.",hp0001
+hp0002,"QuickFuel <receipts@quickfuel.ca>",jane313@gmail.com,Fuel purchase - QuickFuel,"Tue, 21 Jan 2025 09:05:00 -0500","QuickFuel\nPump 4\nGallons: 20.00\nPrice per gallon: $1.35\nTotal: CAD 27.00\nCard ending 1234\n",hp0002
+hp0003,"BookWorld <orders@bookworld.ca>",jane313@gmail.com,Your order is confirmed,"Wed, 22 Jan 2025 14:20:00 -0500","Order #BW-2025-77\nTitle: The Pragmatic Developer\nQty:1 - $29.99\nShipping: $5.00\nTotal: CAD 34.99\n",hp0003
+hp0004,"GrocerMax <noreply@grocermax.com>",jane313@gmail.com,Grocery receipt,"Thu, 23 Jan 2025 18:30:00 -0500","GrocerMax\nItems:\nApples x2 $3.00\nMilk 1L $4.25\nTotal: CAD 7.25\nPayment: Visa ****4321\n",hp0004
+hp0005,"AirLine Co <tickets@airlineco.com>",jane313@gmail.com,Your e-ticket - AirLine Co,"Fri, 24 Jan 2025 07:00:00 -0500","E-Ticket\nFlight: AC123\nPassenger: Jane Doe\nFare: CAD 199.00\nTaxes: CAD 30.00\nTotal: CAD 229.00\n",hp0005
+hp0006,"FlowerShop <orders@flowershop.ca>",jane313@gmail.com,Order confirmation - FlowerShop,"Sat, 25 Jan 2025 11:45:00 -0500","Order #FS-558\n1x Bouquet - CAD 59.99\nDelivery fee - CAD 5.00\nTotal: CAD 64.99\n",hp0006
+hp0007,"UtilityCo <billing@utilityco.com>",jane313@gmail.com,Your monthly bill - UtilityCo,"Sun, 26 Jan 2025 08:00:00 -0500","Account: 987654\nElectricity Usage: CAD 72.15\nTotal Due: CAD 72.15\nDue Date: 2025-02-15\n",hp0007
+hp0008,"CinemaPlus <tickets@cinemaplus.com>",jane313@gmail.com,Ticket confirmation - CinemaPlus,"Mon, 27 Jan 2025 20:15:00 -0500","Order #CP-891\n2x Tickets - CAD 12.00 each\nTotal: CAD 24.00\nConcession: popcorn - CAD 6.50\nTotal Paid: CAD 30.50\n",hp0008
+hp0009,"StationeryStore <sales@stationerystore.ca>",jane313@gmail.com,Invoice - StationeryStore,"Tue, 28 Jan 2025 13:10:00 -0500","Invoice #SS-44\nNotebooks x3 - CAD 4.00 each\nPen set - CAD 9.99\nSubtotal: CAD 21.99\nTax: CAD 2.86\nTotal: CAD 24.85\n",hp0009
+hp0010,"RideShare <receipts@rideshare.com>",jane313@gmail.com,Your receipt from RideShare,"Wed, 29 Jan 2025 22:05:00 -0500","Ride from A to B\nDistance: 8.2 km\nFare: CAD 12.00\nTip: CAD 2.00\nTotal charged: CAD 14.00\n",hp0010

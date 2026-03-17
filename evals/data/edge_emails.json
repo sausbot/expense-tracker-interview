@@ -1,0 +1,175 @@
+[
+  {
+    "id": "ec0001",
+    "from": "EuroShop <orders@euroshop.eu>",
+    "to": "jane313@gmail.com",
+    "subject": "Order confirmation - EuroShop",
+    "date": "Fri, 13 Feb 2025 10:00:00 +0100",
+    "body": "Order #ES-900\n1x Imported Coffee - €49.99\nShipping: €5.00\nTotal: €54.99\n",
+    "threadId": "ec0001",
+    "extracted": true,
+    "expenses": [
+      {
+        "merchant": "EuroShop",
+        "amount": 54.99,
+        "date": "2025-02-13",
+        "category": "Shopping",
+        "description": "Imported Coffee (order ES-900)"
+      }
+    ]
+  },
+  {
+    "id": "ec0002",
+    "from": "RetailRefunds <refunds@retailco.com>",
+    "to": "jane313@gmail.com",
+    "subject": "Your refund has been processed",
+    "date": "Mon, 16 Feb 2025 12:30:00 -0500",
+    "body": "Refund for Order #R-400\nAmount refunded: CAD 25.00\nReason: Returned item\nBalance: -$25.00\n",
+    "threadId": "ec0002",
+    "extracted": false,
+    "expenses": []
+  },
+  {
+    "id": "ec0003",
+    "from": "Amaz0n <auto-confirm@amaz0n.ca>",
+    "to": "jane313@gmail.com",
+    "subject": "Order shipped - Amaz0n",
+    "date": "Tue, 17 Feb 2025 15:12:00 -0500",
+    "body": "Order #AZ-12\nItem: Wireless Mouse - $19.99\nTotal: CAD 19.99\n",
+    "threadId": "ec0003",
+    "extracted": true,
+    "expenses": [
+      {
+        "merchant": "Amazon",
+        "amount": 19.99,
+        "date": "2025-02-17",
+        "category": "Shopping",
+        "description": "Wireless Mouse (typo in merchant name)"
+      }
+    ]
+  },
+  {
+    "id": "ec0004",
+    "from": "SmallShop <orders@smallshop.ca>",
+    "to": "jane313@gmail.com",
+    "subject": "Order confirmation - SmallShop",
+    "date": "Wed, 18 Feb 2025 09:00:00 -0500",
+    "body": "Order summary:\nItem: Handcrafted Vase\n(Price missing)\nShipping: CAD 7.00\nTotal: \nPlease contact support for pricing details.",
+    "threadId": "ec0004",
+    "extracted": false,
+    "expenses": []
+  },
+  {
+    "id": "ec0005",
+    "from": "LocalStore <sales@localstore.ca>",
+    "to": "jane313@gmail.com",
+    "subject": "Receipt - LocalStore",
+    "date": "Thu, 19 Feb 2025 18:45:00 -0500",
+    "body": "Purchase on 5 March 2025\nItem: Garden Hose - CAD 24.50\nTotal: CAD 24.50\n",
+    "threadId": "ec0005",
+    "extracted": true,
+    "expenses": [
+      {
+        "merchant": "LocalStore",
+        "amount": 24.5,
+        "date": "2025-03-05",
+        "category": "Shopping",
+        "description": "Garden Hose (non-standard date format in body)"
+      }
+    ]
+  },
+  {
+    "id": "ec0006",
+    "from": "PromoDeals <promo@dealsnow.com>",
+    "to": "jane313@gmail.com",
+    "subject": "Limited time sale - Up to 70% off!",
+    "date": "Fri, 20 Feb 2025 08:00:00 -0500",
+    "body": "Huge prices starting at $9.99! Get 2 for 1 deals, shipping from $4.99. Use code SAVE20.",
+    "threadId": "ec0006",
+    "extracted": false,
+    "expenses": []
+  },
+  {
+    "id": "ec0007",
+    "from": "ShipNotify <no-reply@shipco.com>",
+    "to": "jane313@gmail.com",
+    "subject": "Your package has shipped",
+    "date": "Sat, 21 Feb 2025 11:30:00 -0500",
+    "body": "Your package is on the way. Tracking: 1Z9999. No payment was taken; this is a shipping notification only.",
+    "threadId": "ec0007",
+    "extracted": false,
+    "expenses": []
+  },
+  {
+    "id": "ec0008",
+    "from": "MegaMart <orders@megamart.com>",
+    "to": "jane313@gmail.com",
+    "subject": "Your order details - MegaMart",
+    "date": "Sun, 22 Feb 2025 13:22:00 -0500",
+    "body": "Order #MM-78\n1x Coffee Maker - CAD 79.99\n1x Kettle - CAD 29.99\nSubtotal: CAD 109.98\nTax: CAD 13.50\nTotal: CAD 123.48\n",
+    "threadId": "ec0008",
+    "extracted": true,
+    "expenses": [
+      {
+        "merchant": "MegaMart",
+        "amount": 79.99,
+        "date": "2025-02-22",
+        "category": "Shopping",
+        "description": "Coffee Maker (from order MM-78)"
+      },
+      {
+        "merchant": "MegaMart",
+        "amount": 29.99,
+        "date": "2025-02-22",
+        "category": "Shopping",
+        "description": "Kettle (from order MM-78)"
+      }
+      ,
+      {
+        "merchant": "MegaMart",
+        "amount": 13.5,
+        "date": "2025-02-22",
+        "category": "Shopping",
+        "description": "Tax & fees"
+      }
+    ]
+  },
+  {
+    "id": "ec0009",
+    "from": "WeirdDate <billing@weirddates.com>",
+    "to": "jane313@gmail.com",
+    "subject": "Billing notice",
+    "date": "Mon, 23 Feb 2025 07:15:00 -0500",
+    "body": "Invoice date: 31/01/2025\nService: Storage Rental\nTotal: CAD 45.00\n",
+    "threadId": "ec0009",
+    "extracted": true,
+    "expenses": [
+      {
+        "merchant": "WeirdDate",
+        "amount": 45.0,
+        "date": "2025-01-31",
+        "category": "Bills",
+        "description": "Storage rental (date in DD/MM/YYYY)"
+      }
+    ]
+  },
+  {
+    "id": "ec0010",
+    "from": "CoffeeStand <receipt@coffeestand.com>",
+    "to": "jane313@gmail.com",
+    "subject": "Receipt from CoffeeStand",
+    "date": "Tue, 24 Feb 2025 07:00:00 -0500",
+    "body": "Receipt from CoffeeStand\nOrder: CS-2025-22\nTotal: CAD 6.25\nThank you for your purchase.\n\n---\nDuplicate copy below for your records:\nTotal: CAD 6.25\n",
+    "threadId": "ec0010",
+    "extracted": true,
+    "expenses": [
+      {
+        "merchant": "CoffeeStand",
+        "amount": 6.25,
+        "date": "2025-02-24",
+        "category": "Food",
+        "description": "Receipt (mentioned twice in body)"
+      }
+    ]
+  }
+]
