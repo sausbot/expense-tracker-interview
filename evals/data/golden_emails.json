@@ -1,0 +1,192 @@
+[
+  {
+    "id": "hp0001",
+    "from": "Bright Cafe <orders@brightcafe.com>",
+    "to": "jane313@gmail.com",
+    "subject": "Your receipt from Bright Cafe",
+    "date": "Mon, 20 Jan 2025 10:12:00 -0500",
+    "body": "Bright Cafe\nOrder #: 1001\n1x Latte - $4.50\n1x Croissant - $3.25\nTotal: CAD 7.75\nThank you for your purchase.",
+    "threadId": "hp0001",
+    "extracted": true,
+    "expenses": [
+      {
+        "merchant": "Bright Cafe",
+        "amount": 7.75,
+        "date": "2025-01-20",
+        "category": "Food",
+        "description": "Latte and Croissant"
+      }
+    ]
+  },
+  {
+    "id": "hp0002",
+    "from": "QuickFuel <receipts@quickfuel.ca>",
+    "to": "jane313@gmail.com",
+    "subject": "Fuel purchase - QuickFuel",
+    "date": "Tue, 21 Jan 2025 09:05:00 -0500",
+    "body": "QuickFuel\nPump 4\nGallons: 20.00\nPrice per gallon: $1.35\nTotal: CAD 27.00\nCard ending 1234\n",
+    "threadId": "hp0002",
+    "extracted": true,
+    "expenses": [
+      {
+        "merchant": "QuickFuel",
+        "amount": 27.0,
+        "date": "2025-01-21",
+        "category": "Transport",
+        "description": "Fuel purchase"
+      }
+    ]
+  },
+  {
+    "id": "hp0003",
+    "from": "BookWorld <orders@bookworld.ca>",
+    "to": "jane313@gmail.com",
+    "subject": "Your order is confirmed",
+    "date": "Wed, 22 Jan 2025 14:20:00 -0500",
+    "body": "Order #BW-2025-77\nTitle: The Pragmatic Developer\nQty:1 - $29.99\nShipping: $5.00\nTotal: CAD 34.99\n",
+    "threadId": "hp0003",
+    "extracted": true,
+    "expenses": [
+      {
+        "merchant": "BookWorld",
+        "amount": 34.99,
+        "date": "2025-01-22",
+        "category": "Shopping",
+        "description": "Book purchase: The Pragmatic Developer"
+      }
+    ]
+  },
+  {
+    "id": "hp0004",
+    "from": "GrocerMax <noreply@grocermax.com>",
+    "to": "jane313@gmail.com",
+    "subject": "Grocery receipt",
+    "date": "Thu, 23 Jan 2025 18:30:00 -0500",
+    "body": "GrocerMax\nItems:\nApples x2 $3.00\nMilk 1L $4.25\nTotal: CAD 7.25\nPayment: Visa ****4321\n",
+    "threadId": "hp0004",
+    "extracted": true,
+    "expenses": [
+      {
+        "merchant": "GrocerMax",
+        "amount": 7.25,
+        "date": "2025-01-23",
+        "category": "Food",
+        "description": "Groceries: apples and milk"
+      }
+    ]
+  },
+  {
+    "id": "hp0005",
+    "from": "AirLine Co <tickets@airlineco.com>",
+    "to": "jane313@gmail.com",
+    "subject": "Your e-ticket - AirLine Co",
+    "date": "Fri, 24 Jan 2025 07:00:00 -0500",
+    "body": "E-Ticket\nFlight: AC123\nPassenger: Jane Doe\nFare: CAD 199.00\nTaxes: CAD 30.00\nTotal: CAD 229.00\n",
+    "threadId": "hp0005",
+    "extracted": true,
+    "expenses": [
+      {
+        "merchant": "AirLine Co",
+        "amount": 229.0,
+        "date": "2025-01-24",
+        "category": "Transport",
+        "description": "Flight AC123"
+      }
+    ]
+  },
+  {
+    "id": "hp0006",
+    "from": "FlowerShop <orders@flowershop.ca>",
+    "to": "jane313@gmail.com",
+    "subject": "Order confirmation - FlowerShop",
+    "date": "Sat, 25 Jan 2025 11:45:00 -0500",
+    "body": "Order #FS-558\n1x Bouquet - CAD 59.99\nDelivery fee - CAD 5.00\nTotal: CAD 64.99\n",
+    "threadId": "hp0006",
+    "extracted": true,
+    "expenses": [
+      {
+        "merchant": "FlowerShop",
+        "amount": 64.99,
+        "date": "2025-01-25",
+        "category": "Shopping",
+        "description": "Bouquet order"
+      }
+    ]
+  },
+  {
+    "id": "hp0007",
+    "from": "UtilityCo <billing@utilityco.com>",
+    "to": "jane313@gmail.com",
+    "subject": "Your monthly bill - UtilityCo",
+    "date": "Sun, 26 Jan 2025 08:00:00 -0500",
+    "body": "Account: 987654\nElectricity Usage: CAD 72.15\nTotal Due: CAD 72.15\nDue Date: 2025-02-15\n",
+    "threadId": "hp0007",
+    "extracted": true,
+    "expenses": [
+      {
+        "merchant": "UtilityCo",
+        "amount": 72.15,
+        "date": "2025-01-26",
+        "category": "Bills",
+        "description": "Electricity bill"
+      }
+    ]
+  },
+  {
+    "id": "hp0008",
+    "from": "CinemaPlus <tickets@cinemaplus.com>",
+    "to": "jane313@gmail.com",
+    "subject": "Ticket confirmation - CinemaPlus",
+    "date": "Mon, 27 Jan 2025 20:15:00 -0500",
+    "body": "Order #CP-891\n2x Tickets - CAD 12.00 each\nTotal: CAD 24.00\nConcession: popcorn - CAD 6.50\nTotal Paid: CAD 30.50\n",
+    "threadId": "hp0008",
+    "extracted": true,
+    "expenses": [
+      {
+        "merchant": "CinemaPlus",
+        "amount": 30.5,
+        "date": "2025-01-27",
+        "category": "Entertainment",
+        "description": "2x tickets + popcorn"
+      }
+    ]
+  },
+  {
+    "id": "hp0009",
+    "from": "StationeryStore <sales@stationerystore.ca>",
+    "to": "jane313@gmail.com",
+    "subject": "Invoice - StationeryStore",
+    "date": "Tue, 28 Jan 2025 13:10:00 -0500",
+    "body": "Invoice #SS-44\nNotebooks x3 - CAD 4.00 each\nPen set - CAD 9.99\nSubtotal: CAD 21.99\nTax: CAD 2.86\nTotal: CAD 24.85\n",
+    "threadId": "hp0009",
+    "extracted": true,
+    "expenses": [
+      {
+        "merchant": "StationeryStore",
+        "amount": 24.85,
+        "date": "2025-01-28",
+        "category": "Shopping",
+        "description": "Notebooks and pen set"
+      }
+    ]
+  },
+  {
+    "id": "hp0010",
+    "from": "RideShare <receipts@rideshare.com>",
+    "to": "jane313@gmail.com",
+    "subject": "Your receipt from RideShare",
+    "date": "Wed, 29 Jan 2025 22:05:00 -0500",
+    "body": "Ride from A to B\nDistance: 8.2 km\nFare: CAD 12.00\nTip: CAD 2.00\nTotal charged: CAD 14.00\n",
+    "threadId": "hp0010",
+    "extracted": true,
+    "expenses": [
+      {
+        "merchant": "RideShare",
+        "amount": 14.0,
+        "date": "2025-01-29",
+        "category": "Transport",
+        "description": "Ride fare + tip"
+      }
+    ]
+  }
+]

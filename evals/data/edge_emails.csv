@@ -1,0 +1,12 @@
+
+id,from,to,subject,date,body,threadId
+ec0001,"EuroShop <orders@euroshop.eu>",jane313@gmail.com,Order confirmation - EuroShop,"Fri, 13 Feb 2025 10:00:00 +0100","Order #ES-900\n1x Imported Coffee - €49.99\nShipping: €5.00\nTotal: €54.99\n",ec0001
+ec0002,"RetailRefunds <refunds@retailco.com>",jane313@gmail.com,Your refund has been processed,"Mon, 16 Feb 2025 12:30:00 -0500","Refund for Order #R-400\nAmount refunded: CAD 25.00\nReason: Returned item\nBalance: -$25.00\n",ec0002
+ec0003,"Amaz0n <auto-confirm@amaz0n.ca>",jane313@gmail.com,Order shipped - Amaz0n,"Tue, 17 Feb 2025 15:12:00 -0500","Order #AZ-12\nItem: Wireless Mouse - $19.99\nTotal: CAD 19.99\n",ec0003
+ec0004,"SmallShop <orders@smallshop.ca>",jane313@gmail.com,Order confirmation - SmallShop,"Wed, 18 Feb 2025 09:00:00 -0500","Order summary:\nItem: Handcrafted Vase\n(Price missing)\nShipping: CAD 7.00\nTotal: \nPlease contact support for pricing details.",ec0004
+ec0005,"LocalStore <sales@localstore.ca>",jane313@gmail.com,Receipt - LocalStore,"Thu, 19 Feb 2025 18:45:00 -0500","Purchase on 5 March 2025\nItem: Garden Hose - CAD 24.50\nTotal: CAD 24.50\n",ec0005
+ec0006,"PromoDeals <promo@dealsnow.com>",jane313@gmail.com,Limited time sale - Up to 70% off!,"Fri, 20 Feb 2025 08:00:00 -0500","Huge prices starting at $9.99! Get 2 for 1 deals, shipping from $4.99. Use code SAVE20.",ec0006
+ec0007,"ShipNotify <no-reply@shipco.com>",jane313@gmail.com,Your package has shipped,"Sat, 21 Feb 2025 11:30:00 -0500","Your package is on the way. Tracking: 1Z9999. No payment was taken; this is a shipping notification only.",ec0007
+ec0008,"MegaMart <orders@megamart.com>",jane313@gmail.com,Your order details - MegaMart,"Sun, 22 Feb 2025 13:22:00 -0500","Order #MM-78\n1x Coffee Maker - CAD 79.99\n1x Kettle - CAD 29.99\nSubtotal: CAD 109.98\nTax: CAD 13.50\nTotal: CAD 123.48\n",ec0008
+ec0009,"WeirdDate <billing@weirddates.com>",jane313@gmail.com,Billing notice,"Mon, 23 Feb 2025 07:15:00 -0500","Invoice date: 31/01/2025\nService: Storage Rental\nTotal: CAD 45.00\n",ec0009
+ec0010,"CoffeeStand <receipt@coffeestand.com>",jane313@gmail.com,Receipt from CoffeeStand,"Tue, 24 Feb 2025 07:00:00 -0500","Receipt from CoffeeStand\nOrder: CS-2025-22\nTotal: CAD 6.25\nThank you for your purchase.\n\n---\nDuplicate copy below for your records:\nTotal: CAD 6.25\n",ec0010
